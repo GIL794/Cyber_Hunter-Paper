@@ -48,8 +48,8 @@ DEBUG=true
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-org/Cyber_Hunter.git
-cd Cyber_Hunter
+git clone https://github.com/GIL794/Cyber_Hunter-Paper.git
+cd Cyber_Hunter-Paper
 ```
 
 ### 2. Configure Atlas Access
