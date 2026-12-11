@@ -1,0 +1,277 @@
+/* Onboarding Flow — 3-step wizard */
+
+.onboarding {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  padding: var(--space-xl);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Step indicators */
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.stepDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-dim);
+  transition: all var(--transition-normal);
+}
+
+.stepDotActive {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.stepDotCompleted {
+  background: var(--neon-green);
+}
+
+.stepLine {
+  width: 40px;
+  height: 2px;
+  background: var(--border-dim);
+}
+
+.stepLineActive {
+  background: var(--neon-cyan);
+}
+
+/* Step header */
+.stepHeader {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.terminalLine {
+  margin-bottom: var(--space-lg);
+  min-height: 1.5em;
+}
+
+/* Familiarity cards */
+.familiarityGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.familiarityCard {
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+}
+
+.familiarityCard:hover {
+  border-color: var(--neon-cyan-dim);
+}
+
+.familiarityCardSelected {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan-glow), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.familiarityEmoji {
+  font-size: var(--text-2xl);
+}
+
+.familiarityLabel {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.familiarityDesc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Assessment questions */
+.questionNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--neon-magenta);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-sm);
+}
+
+.questionText {
+  font-family: var(--font-primary);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+  line-height: 1.6;
+}
+
+.optionsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.optionButton {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.optionButton:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.optionCorrect {
+  border-color: var(--neon-green) !important;
+  background: rgba(0, 255, 102, 0.1) !important;
+}
+
+.optionIncorrect {
+  border-color: var(--neon-red) !important;
+  background: rgba(255, 0, 64, 0.1) !important;
+}
+
+.optionSelected {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+/* Avatar selection */
+.avatarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.avatarOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.avatarOption:hover {
+  border-color: var(--neon-cyan-dim);
+}
+
+.avatarOptionSelected {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+.avatarEmoji {
+  font-size: 48px;
+}
+
+.avatarName {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Handle input */
+.handleGroup {
+  margin-bottom: var(--space-xl);
+}
+
+.handleLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.handleInput {
+  width: 100%;
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--ui-control-radius);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.handleInput:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+/* Navigation buttons */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* Score display */
+.scoreDisplay {
+  text-align: center;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .onboarding {
+    padding: var(--space-md);
+  }
+
+  .avatarGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

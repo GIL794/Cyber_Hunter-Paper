@@ -1,0 +1,44 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 80px;
+  height: 80px;
+  overflow: visible;
+}
+
+.svg {
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.bgRing {
+  fill: rgba(0, 8, 6, 0.4);
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+.progressRing {
+  fill: none;
+  stroke: var(--neon-cyan);
+  transition: stroke-dashoffset 800ms ease;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.9));
+}
+
+/* Variants */
+.magenta { stroke: var(--neon-magenta); filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.8)); }
+.yellow  { stroke: var(--neon-yellow);  filter: drop-shadow(0 0 10px rgba(245, 196, 0, 0.8)); }
+.green   { stroke: var(--neon-green);   filter: drop-shadow(0 0 10px rgba(0, 255, 128, 0.8)); }
+
+.label {
+  position: absolute;
+  font-family: var(--font-mono);
+  color: #00e5ff;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.9), 0 1px 4px rgba(0,0,0,1);
+  width: 100%;
+  white-space: nowrap;
+}

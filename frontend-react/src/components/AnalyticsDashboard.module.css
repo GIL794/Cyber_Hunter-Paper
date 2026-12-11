@@ -1,0 +1,210 @@
+/* AnalyticsDashboard — Operative Analytics */
+
+.analyticsPage {
+  padding: var(--space-lg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Summary stats row */
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--neon-cyan);
+}
+
+/* Bloom bars */
+.bloomSection {
+  margin-bottom: var(--space-xl);
+}
+
+.bloomBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.bloomLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  min-width: 100px;
+  text-align: right;
+}
+
+.bloomTrack {
+  flex: 1;
+  height: 20px;
+  background: var(--bg-primary);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bloomFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.bloomRemember { background: var(--neon-green); }
+.bloomUnderstand { background: var(--neon-cyan); }
+.bloomApply { background: var(--neon-yellow); }
+.bloomAnalyze { background: var(--neon-magenta); }
+.bloomEvaluate { background: var(--neon-orange); }
+.bloomCreate { background: var(--neon-red); }
+
+.bloomPct {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  min-width: 40px;
+}
+
+/* Chapter performance (vertical CSS bars) */
+.chapterBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-lg);
+  height: 200px;
+  padding: var(--space-md) 0;
+}
+
+.chapterBarWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.chapterBarOuter {
+  width: 40px;
+  height: 160px;
+  background: var(--bg-primary);
+  border-radius: 2px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.chapterBarInner {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  transition: height 1s ease;
+}
+
+.chapterBarScore {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+}
+
+.chapterBarLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.chapterSection {
+  min-height: 96px;
+}
+
+.chapterEmpty {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* Bottom row: radar + learning path */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.radarCenter {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.learningPath {
+  padding: var(--space-md);
+}
+
+.pathTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--neon-magenta);
+  margin-bottom: var(--space-sm);
+}
+
+.pathReason {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Loading / empty */
+.loadingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.emptyWrap {
+  padding: var(--space-xl);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .summaryRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottomRow {
+    grid-template-columns: 1fr;
+  }
+
+  .bloomLabel {
+    min-width: 70px;
+    font-size: var(--text-xs);
+  }
+}

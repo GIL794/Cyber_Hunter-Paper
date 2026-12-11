@@ -1,0 +1,28 @@
+.narrative-hooks {
+  background: linear-gradient(135deg, var(--bg-secondary) 60%, var(--bg-tertiary) 100%);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  padding: var(--ui-card-padding);
+  margin: var(--space-xl) 0;
+}
+.lore-list {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+.lore-card {
+  background: var(--bg-secondary);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--ui-card-padding);
+  min-width: 220px;
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  transition: border 0.2s, transform 0.2s;
+}
+.lore-card:hover {
+  border-color: var(--neon-magenta);
+  transform: scale(1.05);
+}

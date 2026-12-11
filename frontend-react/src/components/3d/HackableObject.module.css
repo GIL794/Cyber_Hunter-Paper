@@ -1,0 +1,76 @@
+.hudAnchor {
+  pointer-events: none;
+  z-index: 10;
+}
+
+.profilerPanel {
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid var(--status-color);
+  padding: 12px;
+  color: #e0e0e8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 240px;
+  box-shadow: 0 0 15px color-mix(in srgb, var(--status-color) 27%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.profilerHeader {
+  color: var(--status-color);
+  font-weight: 700;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--status-color) 27%, transparent);
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.metaRow {
+  margin-bottom: 4px;
+}
+
+.metaRowWide {
+  margin-bottom: 8px;
+}
+
+.idValue {
+  color: #00f0ff;
+}
+
+.vulnValue {
+  color: #ff00e5;
+}
+
+.statusValue {
+  color: var(--status-color);
+}
+
+.hackSection {
+  margin-top: 8px;
+}
+
+.hackHint {
+  font-size: 10px;
+  color: #8888a0;
+  margin-bottom: 4px;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 4px;
+  background: #222;
+  margin-top: 4px;
+}
+
+.progressFill {
+  width: var(--hack-progress, 0%);
+  height: 100%;
+  background: #00f0ff;
+  transition: width 0.05s linear;
+}
+
+.accessGranted {
+  margin-top: 8px;
+  color: #00ff66;
+  animation: neon-pulse-text 2s infinite;
+}

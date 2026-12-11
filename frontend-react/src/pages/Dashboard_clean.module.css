@@ -1,0 +1,298 @@
+/* Dashboard.module.css (clean copy, encoding reset) */
+
+/* ...existing code up to line 370... */
+
+/* --- PATCHED REGION: lines 370-670 (copied from previous reads, only valid CSS) --- */
+
+.hubSection > * {
+  width: 100%;
+}
+
+.hubSectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-sm) 0;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--border-medium);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.glitchScanline {
+  width: 100%;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--neon-magenta) 0 2px, transparent 2px 4px);
+  opacity: 0.5;
+  margin-top: 8px;
+  animation: scanline-glitch 1.2s infinite linear;
+}
+
+@keyframes scanline-glitch {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* Cyber Fitness Habits Section */
+.fitnessRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.fitnessRowLast {
+  border-bottom: none;
+}
+
+.fitnessValue {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.fitnessActive {
+  color: var(--neon-green);
+}
+
+.fitnessInactive {
+  color: var(--neon-yellow);
+}
+
+.fitnessRingWrap {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-md) 0;
+}
+
+.trainNowButton {
+  margin-top: var(--space-sm);
+}
+
+.masteryTabs {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+}
+
+.masteryTabButton {
+  min-width: 80px;
+}
+
+.leaderboardSpacer {
+  margin-top: var(--space-lg);
+}
+
+/* Dashboard — Hub layout (modern, aligned) – STANDARDIZED RESPONSIVE */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--space-2xl);
+  width: 100%;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  background: rgba(20, 30, 40, 0.65);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 8px 48px 0 rgba(0,255,255,0.13), 0 2px 32px 0 rgba(0,0,0,0.28);
+  backdrop-filter: blur(16px) saturate(1.3);
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+.dashboardBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(340px, 400px) 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  min-width: 0;
+  justify-content: center;
+}
+
+.operativeCol {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: calc(56px + var(--space-lg));
+  background: rgba(10, 10, 20, 0.85);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 32px 0 rgba(0,255,255,0.08), 0 2px 24px 0 rgba(0,0,0,0.25);
+  border: 1.5px solid var(--neon-cyan);
+  padding: var(--space-xl) var(--space-lg);
+  margin: 0 auto;
+  min-height: 600px;
+  background: linear-gradient(120deg, rgba(0,255,255,0.03) 0%, rgba(0,0,0,0.01) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(0,255,255,0.08);
+  margin-left: var(--space-lg);
+  min-width: 200px;
+}
+
+.sectionSpacer {
+  margin: 0;
+}
+
+/* Hexagonal avatar */
+.avatarHex {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--space-md);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarHex img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarHexGlow {
+  position: absolute;
+  inset: -2px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 2px solid var(--neon-cyan);
+  animation: hexPulse 3s ease-in-out infinite;
+}
+
+@keyframes hexPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--neon-cyan-glow);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--neon-cyan-glow);
+  }
+}
+
+.avatarPlaceholder {
+  font-size: 48px;
+  color: var(--neon-cyan);
+}
+
+.handleName {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--neon-cyan);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.advancedToggle {
+  margin-top: var(--space-xs);
+  color: var(--neon-cyan);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: color 0.2s;
+  margin-bottom: var(--space-md);
+  box-sizing: border-box;
+}
+
+.advancedStatsPanel {
+  box-sizing: border-box;
+  margin-top: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  color: #fff;
+  font-size: var(--text-sm);
+  box-shadow: 0 2px 8px 0 rgba(0,255,255,0.10);
+  border: 1px solid var(--neon-cyan);
+}
+
+/* Achievements */
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.badge {
+  background: rgba(10, 20, 30, 0.96);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 2px 24px 0 rgba(0,255,255,0.13), 0 2px 24px 0 rgba(0,0,0,0.22);
+  border: 2px solid var(--neon-cyan);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 120px;
+  transition: box-shadow 0.25s, background 0.25s, border 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.badgeLocked {
+  box-shadow: none;
+  filter: grayscale(1) opacity(0.3);
+}
+.hudFrameHeader {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.5em 1em;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--neon-magenta) 100%);
+  color: #111;
+  box-shadow: 0 2px 8px 0 rgba(0,255,255,0.10);
+  margin-bottom: var(--space-md);
+  border-bottom: 2px solid #fff;
+  text-align: left;
+}
+
+.badgeCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: var(--space-sm);
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ...rest of file unchanged... */

@@ -1,0 +1,437 @@
+﻿:global(html),
+:global(body) {
+  overflow-y: auto;
+  height: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.25) transparent;
+}
+
+:global(html::-webkit-scrollbar),
+:global(body::-webkit-scrollbar) {
+  width: 4px;
+}
+
+:global(html::-webkit-scrollbar-thumb),
+:global(body::-webkit-scrollbar-thumb) {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 2px;
+}
+
+.dashboard {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  align-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.8rem;
+  min-height: calc(100vh - 48px);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.dashboardBackground {
+  position: fixed;
+  inset: 48px 0 0 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dashboardBackground canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.operativeCol {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  height: auto;
+  min-width: 0;
+}
+
+.leftColScrollArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  overflow: visible;
+  height: auto;
+}
+
+.leftHudFrame {
+  position: relative;
+  overflow: visible;
+}
+
+.operativeStatusInner {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.avatarContainer {
+  display: flex;
+  justify-content: center;
+}
+
+.handleName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00e5ff;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.85), 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.avatarStatsTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.xpLabel {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.masteryTabRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.activeTab,
+.inactiveTab {
+  min-width: 88px;
+  height: 30px;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.activeTab {
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+}
+
+.inactiveTab {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.radarWrap {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radarEmpty {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.fitnessTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fitnessLabel {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.08em;
+}
+
+.fitnessCompletedCount {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #00e5ff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.85), 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.fitnessMiddleRow {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fitnessRingWrapper {
+  width: 80px;
+  height: 80px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fitnessWarning {
+  font-size: 0.68rem;
+}
+
+.fitnessWarningActive,
+.fitnessWarningInactive {
+  color: #f5c400;
+  letter-spacing: 0.08em;
+}
+
+.trainNowBtn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.trainNowBtn:hover {
+  background: rgba(0, 229, 255, 0.1);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+}
+
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.badge {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 8, 6, 0.45);
+  border-radius: 4px;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.8));
+}
+
+.badgeLocked {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.badgeCountRow,
+.fragmentCountRow {
+  margin-top: 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.badgeCountNumber,
+.fragmentCountNumber {
+  color: #00e5ff;
+  font-weight: 700;
+}
+
+.fragmentGrid {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fragmentCard,
+.fragmentCardLocked {
+  background: rgba(0, 8, 6, 0.45);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  border-radius: 4px;
+  padding: 0.45rem;
+}
+
+.fragmentName {
+  font-size: 0.78rem;
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.65);
+}
+
+.fragmentLore {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.fragmentProgressBar {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.fragmentSegment {
+  flex: 1;
+  height: 8px;
+  border-radius: 3px;
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.fragmentSegmentRecovered {
+  background: #00e5ff;
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+
+.missionCol {
+  overflow: visible;
+  height: auto;
+  min-width: 0;
+}
+
+.rightColContentWrap {
+  overflow: visible;
+  height: auto;
+}
+
+.hubSection {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.hubSection > * {
+  width: 100%;
+}
+
+.hubSectionTitle {
+  color: #00e5ff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  margin: 0.3rem 0 0.1rem;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 1), 0 0 28px rgba(0, 229, 255, 0.5);
+}
+
+.mapFrame,
+.nextMissionCard {
+  position: relative;
+  overflow: visible;
+}
+
+.featuredMissionTitle {
+  color: #00e5ff;
+}
+
+.featuredContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.featuredLeft,
+.featuredRight {
+  min-width: 0;
+}
+
+.featuredRight {
+  border-left: 1px solid rgba(0, 229, 255, 0.14);
+  padding-left: 0.7rem;
+}
+
+.nextMissionTitle {
+  font-size: 0.96rem;
+  color: #00e5ff;
+  font-weight: 700;
+}
+
+.nextMissionReason {
+  margin-top: 0.3rem;
+  font-style: normal;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.nextMissionMeta {
+  margin-top: 0.4rem;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.nextMissionDiff {
+  color: #00e5ff;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+}
+
+.nextMissionTime {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.76rem;
+}
+
+.nextMissionBtn {
+  margin-top: 0.55rem;
+  background: transparent !important;
+  border: 1px solid #00e5ff !important;
+  color: #00e5ff !important;
+}
+
+.nextMissionBtn:hover {
+  background: rgba(0, 229, 255, 0.1) !important;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25) !important;
+}
+
+.intelMini {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.intelHeader {
+  font-size: 0.74rem;
+  color: #00e5ff;
+  letter-spacing: 0.12em;
+}
+
+.intelBody,
+.intelTag,
+.fitnessLabel,
+.xpLabel,
+.radarEmpty,
+.fragmentLore,
+.badgeCountRow,
+.fragmentCountRow {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.intelTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.intelTag {
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  border-radius: 4px;
+  padding: 0.12rem 0.4rem;
+  color: #00e5ff;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .featuredContent {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredRight {
+    border-left: none;
+    border-top: 1px solid rgba(0, 229, 255, 0.14);
+    padding-left: 0;
+    padding-top: 0.6rem;
+  }
+}

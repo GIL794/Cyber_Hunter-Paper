@@ -1,0 +1,79 @@
+/* AuthForm.css - fixes layout and accessibility for Auth.js */
+.auth-container {
+  max-width: 360px;
+  margin: var(--space-2xl) auto;
+  padding: var(--ui-card-padding);
+  background: var(--bg-secondary);
+  border-radius: var(--ui-card-radius);
+  border: var(--ui-card-border);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+.auth-header {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+.auth-toggle {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.auth-form label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+.auth-form input {
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-md);
+  border-radius: var(--ui-control-radius);
+  border: 1px solid var(--border-dim);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: var(--focus-ring);
+}
+.auth-form button[type="submit"] {
+  margin-top: var(--space-md);
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-lg);
+  background: var(--neon-cyan);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: var(--ui-control-radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.auth-switch {
+  margin-top: var(--space-lg);
+  text-align: center;
+}
+.auth-switch button {
+  background: none;
+  border: none;
+  color: var(--neon-cyan);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.auth-password-hint {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}

@@ -1,0 +1,51 @@
+.achievements {
+  background: linear-gradient(135deg, var(--bg-secondary) 60%, var(--bg-tertiary) 100%);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  padding: var(--ui-card-padding);
+  margin: var(--space-xl) 0;
+}
+.achievement-list {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+.achievement-card {
+  background: var(--bg-secondary);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--ui-card-padding);
+  min-width: 180px;
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  transition: border 0.2s, transform 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80px;
+}
+.achievement-card .icon, .achievement-card .lockedIcon {
+  font-size: 1.5rem;
+  opacity: 0.4;
+}
+.achievement-card.unlocked {
+  border-color: var(--neon-yellow);
+  transform: scale(1.05);
+}
+.achievement-card.locked {
+  border-color: var(--border-dim);
+  opacity: 0.6;
+}
+.status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--neon-cyan);
+}
+.achievement-card.unlocked .status {
+  color: var(--neon-yellow);
+}

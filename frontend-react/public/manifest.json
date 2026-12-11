@@ -1,0 +1,42 @@
+{
+  "short_name": "Cyber-Hunter",
+  "name": "Cyber-Hunter - Gamified Cybersecurity Training",
+  "description": "Master cybersecurity through interactive, gamified scenarios with AI-powered learning",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#00ffcc",
+  "background_color": "#0f3460",
+  "orientation": "any",
+  "categories": ["education", "games", "productivity"],
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Scenarios",
+      "short_name": "Scenarios",
+      "description": "Browse available training scenarios",
+      "url": "/scenarios"
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your progress and stats",
+      "url": "/dashboard"
+    },
+    {
+      "name": "Leaderboard",
+      "short_name": "Leaderboard",
+      "description": "Check global rankings",
+      "url": "/leaderboard"
+    }
+  ]
+}

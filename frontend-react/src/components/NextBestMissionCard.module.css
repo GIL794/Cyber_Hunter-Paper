@@ -1,0 +1,113 @@
+/* Next Best Mission Card — Wave B personalization visibility */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.card {
+  width: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 0;
+}
+
+.titleSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.missionTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.9), 0 1px 6px rgba(0,0,0,1);
+}
+
+.reason {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px rgba(0,0,0,1);
+}
+
+.metaRow {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.difficulty {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(0, 8, 6, 0.82);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6), 0 1px 3px rgba(0,0,0,1);
+}
+
+.duration {
+  color: rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 4px rgba(0,0,0,1);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.launchBtn {
+  flex: 1;
+  min-height: 44px;
+}
+
+.intelSection {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .metaRow {
+    flex-wrap: wrap;
+  }
+
+  .launchBtn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .missionTitle {
+    font-size: var(--text-base);
+  }
+
+  .difficulty,
+  .duration {
+    font-size: var(--text-2xs);
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .launchBtn {
+    width: 100%;
+  }
+}

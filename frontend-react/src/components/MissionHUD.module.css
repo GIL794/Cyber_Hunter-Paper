@@ -1,0 +1,174 @@
+.hudWrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1100;
+}
+.topLeft {
+  position: absolute;
+  top: var(--space-xl);
+  left: var(--space-xl);
+}
+.topRight {
+  position: absolute;
+  top: var(--space-xl);
+  right: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.bottomRight {
+  position: absolute;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+}
+.bottomLeft {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: var(--space-xl);
+  font-family: var(--font-mono);
+  color: var(--neon-cyan);
+  font-size: 1rem;
+  background: rgba(0,255,204,0.08);
+  border-radius: var(--ui-card-radius);
+  padding: var(--space-sm) var(--space-lg);
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--neon-cyan);
+}
+.crosshair::before {
+  left: 15px;
+  top: 0;
+  width: 2px;
+  height: 32px;
+}
+.crosshair::after {
+  left: 0;
+  top: 15px;
+  width: 32px;
+  height: 2px;
+}
+.objectiveBox {
+  border-left: 4px solid var(--neon-cyan);
+  background: rgba(0,255,204,0.04);
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--ui-card-radius);
+  font-family: var(--font-mono);
+  color: var(--neon-cyan);
+  font-size: 1.1rem;
+}
+.objectiveLabel {
+  font-weight: bold;
+}
+.chapterNodes {
+  display: flex;
+  gap: var(--space-sm);
+}
+.nodeDone {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #888;
+}
+.nodeActive {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+.nodePending {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #222;
+  border: 1px solid #444;
+}
+.scoreBadge {
+  font-family: var(--font-mono);
+  color: var(--neon-cyan);
+  background: rgba(0,255,204,0.08);
+  border-radius: var(--ui-badge-radius);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 1rem;
+}
+.sentinelWidget {
+  pointer-events: auto;
+}
+.sentinelCollapsed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: rgba(0,255,204,0.08);
+  border-radius: var(--ui-card-radius);
+  padding: var(--space-sm) var(--space-lg);
+}
+.dogBotIcon {
+  font-size: 1.5rem;
+}
+.tierLabel {
+  color: var(--neon-cyan);
+  font-weight: bold;
+}
+.pulseDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0f0;
+  animation: pulseDot 1s infinite;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 #0f0; }
+  50% { box-shadow: 0 0 12px #0f0; }
+  100% { box-shadow: 0 0 0 #0f0; }
+}
+.sentinelBubble {
+  margin-top: var(--space-sm);
+  background: #181a1f;
+  border: 1px solid var(--neon-cyan);
+  border-radius: var(--ui-card-radius);
+  padding: var(--space-md) var(--space-xl);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  box-shadow: 0 0 12px var(--neon-cyan);
+}
+.intelText {
+  margin-bottom: var(--space-md);
+}
+.chatBtn {
+  background: var(--neon-cyan);
+  color: #111;
+  border: none;
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-control-radius);
+  padding: 0 var(--space-lg);
+  margin-right: var(--space-sm);
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+.dismissBtn {
+  background: #222;
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-control-radius);
+  padding: 0 var(--space-lg);
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.chatBtn:hover,
+.dismissBtn:hover {
+  filter: brightness(1.05);
+}

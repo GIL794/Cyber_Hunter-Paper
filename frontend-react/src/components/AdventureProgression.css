@@ -1,0 +1,61 @@
+.adventure-progression {
+  background: linear-gradient(135deg, var(--bg-secondary) 60%, var(--bg-tertiary) 100%);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  padding: var(--ui-card-padding);
+  margin: var(--space-xl) 0;
+}
+.skill-tree {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.skill-btn {
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-lg);
+  border-radius: var(--ui-control-radius);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--bg-primary);
+  background: var(--neon-cyan);
+  box-shadow: var(--shadow-neon-cyan);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.skill-btn.locked {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.skill-btn.unlocked:hover {
+  background: var(--neon-magenta);
+  transform: scale(1.08);
+}
+.skill-btn.selected {
+  border: 1px solid var(--neon-yellow);
+}
+.skill-details {
+  margin-bottom: var(--space-lg);
+}
+.xp-bar {
+  margin-top: var(--space-lg);
+}
+.xp-track {
+  width: 100%;
+  height: var(--ui-progress-height);
+  background: var(--bg-tertiary);
+  border-radius: var(--ui-badge-radius);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan) 60%, var(--neon-magenta) 100%);
+  border-radius: var(--ui-badge-radius);
+  transition: width 0.4s;
+}

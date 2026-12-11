@@ -1,0 +1,286 @@
+/* MissionLoadingScreen — Cyberpunk Atmospheric Briefing */
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 80px;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes progressGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 6px var(--neon-cyan), 0 0 14px rgba(0, 255, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 14px var(--neon-cyan), 0 0 30px rgba(0, 255, 255, 0.6);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseBadge {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes blinkCursor {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.loadingWrap {
+  position: fixed;
+  inset: 0;
+  background: #020308;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  z-index: 200;
+  overflow: hidden;
+
+  /* Animated dot grid */
+  background-image:
+    radial-gradient(circle, rgba(0, 255, 208, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: gridScroll 4s linear infinite;
+}
+
+/* Moving scanline overlay */
+.loadingWrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(transparent, rgba(0, 255, 208, 0.15), transparent);
+  animation: scanline 3s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Slight vignette */
+.loadingWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeUp 0.6s ease both;
+  z-index: 2;
+}
+
+.missionLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.intelBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--neon-magenta);
+  background: rgba(255, 0, 200, 0.1);
+  padding: 4px 8px;
+  border: 1px dotted var(--neon-magenta);
+  margin-bottom: 8px;
+  animation: pulseBadge 3s infinite;
+}
+
+.mission {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px rgba(0, 255, 208, 0.6);
+}
+
+.threatBadge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 4px 14px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  animation: pulseBadge 2s ease-in-out infinite;
+}
+
+.threatLow {
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  background: rgba(0, 255, 128, 0.06);
+}
+
+.threatMedium {
+  border: 1px solid var(--neon-yellow);
+  color: var(--neon-yellow);
+  background: rgba(255, 210, 0, 0.06);
+}
+
+.threatHigh {
+  border: 1px solid var(--neon-magenta);
+  color: var(--neon-magenta);
+  background: rgba(255, 0, 200, 0.06);
+}
+
+.threatCritical {
+  border: 1px solid #ff3030;
+  color: #ff5050;
+  background: rgba(255, 0, 0, 0.08);
+  animation: pulseBadge 0.8s ease-in-out infinite;
+}
+
+.linkStatus {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.linkChecking {
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0, 255, 208, 0.08);
+}
+
+.linkOnline {
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  background: rgba(0, 255, 128, 0.08);
+}
+
+.linkOffline {
+  border: 1px solid #ff5050;
+  color: #ff6e6e;
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* Sentinel briefing quote */
+.briefing {
+  max-width: 520px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  border-left: 2px solid var(--neon-cyan);
+  padding-left: 16px;
+  animation: fadeUp 0.8s 0.3s ease both;
+  z-index: 2;
+}
+
+.briefingLabel {
+  display: block;
+  color: var(--neon-green);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blinkCursor 0.9s step-start infinite;
+  color: var(--neon-cyan);
+}
+
+/* Cheatsheet */
+.cheatsheet {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(0, 255, 208, 0.35);
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.5s ease both;
+  z-index: 2;
+}
+
+/* Progress bar */
+.progressBarWrap {
+  width: min(480px, 80vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  animation: fadeUp 1s 0.7s ease both;
+  z-index: 2;
+}
+
+.progressTrack {
+  height: var(--ui-progress-height);
+  background: rgba(0, 255, 208, 0.1);
+  border-radius: var(--ui-badge-radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), rgba(0, 255, 208, 0.5));
+  border-radius: var(--ui-badge-radius);
+  transition: width 0.4s ease;
+  animation: progressGlow 2s ease-in-out infinite;
+}
+
+.progressLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--neon-cyan);
+  text-align: right;
+  letter-spacing: 1px;
+}

@@ -1,0 +1,38 @@
+﻿.wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  max-width: 260px;
+  overflow: visible;
+}
+
+.gridLine,
+.axisLine {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.22);
+  stroke-width: 0.8;
+}
+
+.dataArea {
+  fill: rgba(0, 229, 255, 0.15);
+  stroke: #00e5ff;
+  stroke-width: 1.5;
+}
+
+.dataPoint {
+  fill: #00e5ff;
+}
+
+.label {
+  font-size: 10px;
+  fill: rgba(255, 255, 255, 0.72);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}

@@ -1,0 +1,111 @@
+﻿.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(0, 8, 6, 0.45);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+}
+
+.headerIcon,
+.title {
+  color: #00e5ff;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.list {
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.3) transparent;
+}
+
+.list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 2px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.currentUser {
+  background: rgba(0, 229, 255, 0.06);
+  border-left: 2px solid #00e5ff;
+}
+
+.rankIconCol,
+.rank {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+}
+
+.youBadge {
+  color: #00e5ff;
+  font-size: 0.65rem;
+}
+
+.class,
+.tierTitle,
+.level {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.68rem;
+}
+
+.stats {
+  align-items: flex-end;
+  display: grid;
+}
+
+.xp {
+  color: #00e5ff;
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.loadingWrap,
+.empty,
+.error {
+  padding: 0.5rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+}
+
+.loadingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00e5ff;
+}

@@ -1,0 +1,92 @@
+{
+  "name": "cyber_hunter-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@react-three/drei": "^9.92.0",
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.15.11",
+    "@react-three/rapier": "^1.2.0",
+    "@tanstack/react-form": "^1.28.5",
+    "@tanstack/react-hotkeys": "^0.4.1",
+    "@tanstack/react-query": "^5.90.21",
+    "@tanstack/react-query-devtools": "^5.91.3",
+    "@tanstack/react-table": "^8.21.3",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "axios": "^1.22.0",
+    "framer-motion": "^10.16.16",
+    "howler": "^2.2.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.4",
+    "three": "^0.169.0",
+    "three-stdlib": "^2.36.1",
+    "web-vitals": "^5.1.0"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "tsc && vite build",
+    "build:with-budget": "npm run build && node scripts/check-bundle-budgets.mjs",
+    "preview": "vite preview",
+    "lint": "npx eslint src --ext .js,.jsx,.ts,.tsx",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version"
+    ]
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/axe-core": "^2.0.2",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "jest-axe": "^10.0.0",
+    "jsdom": "^26.0.0",
+    "rollup": "^4.60.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vite-plugin-top-level-await": "^1.6.0",
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "lodash": "^4.18.1",
+    "cross-spawn": "^7.1.2",
+    "form-data": "^4.0.6",
+    "fast-uri": "^3.1.9",
+    "follow-redirects": "^1.16.3",
+    "fflate": "^0.8.4",
+    "@remix-run/router": "^1.23.4"
+  }
+}

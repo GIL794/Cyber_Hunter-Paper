@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════
+   CYBER HUNTER — Global Effects
+   Scanlines, glitch text, neon pulse, typing cursor.
+   Imported by index.css after tokens.css.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Scanline Overlay ───────────────────────────────────── */
+/* z-index 0 so it sits behind .cyber-hunter-app (z-index 1) — keeps nav and all content clickable */
+#root::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent var(--scanline-size),
+    var(--scanline-colour) var(--scanline-size),
+    var(--scanline-colour) calc(var(--scanline-size) * 2)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 2. Platform title (CYBER_HUNTER) — glitch style: split cyan/magenta, neon glow ── */
+.platform-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(to bottom, var(--neon-cyan) 50%, var(--neon-magenta) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Neon glow: blend cyan + magenta for glitch-style aura */
+  filter:
+    drop-shadow(0 0 6px var(--neon-cyan-glow))
+    drop-shadow(0 0 12px var(--neon-cyan-glow))
+    drop-shadow(0 0 18px var(--neon-magenta-glow))
+    drop-shadow(0 0 30px var(--neon-magenta-glow));
+}
+
+/* ── 3. Glitch Text Effect (legacy; not used for platform title) ─────────────────────────────────── */
+@keyframes glitch {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-2px, 2px); }
+  40%  { transform: translate(-2px, -2px); }
+  60%  { transform: translate(2px, 2px); }
+  80%  { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-skew {
+  0%   { transform: skew(0deg); }
+  20%  { transform: skew(-1deg); }
+  40%  { transform: skew(0.5deg); }
+  60%  { transform: skew(-0.5deg); }
+  80%  { transform: skew(1deg); }
+  100% { transform: skew(0deg); }
+}
+
+.glitch-text {
+  position: relative;
+  animation: glitch-skew 4s infinite linear alternate-reverse;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--neon-cyan);
+  animation: glitch 0.3s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-2px);
+}
+
+.glitch-text::after {
+  color: var(--neon-magenta);
+  animation: glitch 0.3s infinite linear alternate-reverse;
+  clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  transform: translate(3px, 1px);
+  text-shadow: 0 0 10px var(--neon-magenta-glow), 0 0 22px var(--neon-magenta-glow), 0 0 30px rgba(255, 0, 229, 0.55);
+}
+
+/* ── 4. Neon Glow Pulse ────────────────────────────────────── */
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: var(--shadow-neon-cyan); }
+  50%      { box-shadow: 0 0 5px var(--neon-cyan-glow), 0 0 15px var(--neon-cyan-glow); }
+}
+
+@keyframes neon-pulse-text {
+  0%, 100% { text-shadow: 0 0 10px var(--neon-cyan-glow), 0 0 20px var(--neon-cyan-glow); }
+  50%      { text-shadow: 0 0 5px var(--neon-cyan-glow); }
+}
+
+/* ── 5. Typing Cursor ──────────────────────────────────────── */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: '█';
+  color: var(--neon-cyan);
+  animation: blink-cursor 0.8s infinite;
+  margin-left: var(--space-xs);
+}
+
+/* ── 5b. Low FX mode: reduce scanlines and intensity ─────────── */
+html[data-low-fx="true"] #root::before {
+  opacity: 0.12;
+}
+
+html[data-low-fx="true"] .glitch-text::before,
+html[data-low-fx="true"] .glitch-text::after {
+  opacity: 0.4;
+}
+
+/* Disable all animations when Low FX enabled */
+html[data-low-fx="true"] .glitch-text {
+  animation: none !important;
+}
+
+html[data-low-fx="true"] .glitch-text::before,
+html[data-low-fx="true"] .glitch-text::after {
+  animation: none !important;
+}
+
+html[data-low-fx="true"] [class*="neon-pulse"] {
+  animation: none !important;
+}
+
+html[data-low-fx="true"] .typing-cursor::after {
+  animation: none !important;
+}
+
+/* Suppress Framer Motion animations when Low FX enabled */
+html[data-low-fx="true"] [data-framer-motion],
+html[data-low-fx="true"] [style*="animation"] {
+  animation: none !important;
+}
+
+/* Disable all keyframe animations globally in Low FX mode  */
+html[data-low-fx="true"] * {
+  animation: none !important;
+}
+
+/* ── 6. Reduced Motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    display: none;
+  }
+}

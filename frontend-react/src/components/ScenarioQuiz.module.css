@@ -1,0 +1,201 @@
+/* ScenarioQuiz — Assessment UI */
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Question progress bar */
+.progressBar {
+  height: var(--ui-progress-height);
+  background: rgba(0, 255, 208, 0.1);
+  border-radius: var(--ui-badge-radius);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--neon-cyan);
+  border-radius: var(--ui-badge-radius);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 6px rgba(0, 255, 208, 0.5);
+}
+
+.questionText {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Options */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.optionBtn {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  text-align: left !important;
+  border-left: 3px solid rgba(0, 255, 208, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+.optionBtn:hover:not(:disabled) {
+  border-left-color: var(--neon-cyan) !important;
+  transform: translateX(3px) !important;
+}
+
+.optionLetter {
+  font-family: var(--font-mono);
+  color: var(--neon-yellow);
+  font-weight: 700;
+  min-width: 20px;
+}
+
+/* Answer feedback */
+.feedbackCorrect {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--neon-green);
+  font-weight: 700;
+  text-align: center;
+  padding: var(--space-sm);
+  border: 1px solid rgba(0, 255, 128, 0.3);
+  border-radius: var(--ui-card-radius);
+  background: rgba(0, 255, 128, 0.06);
+  animation: feedbackFade 0.3s ease;
+}
+
+.feedbackIncorrect {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: #ff4040;
+  font-weight: 700;
+  text-align: center;
+  padding: var(--space-sm);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: var(--ui-card-radius);
+  background: rgba(255, 0, 0, 0.06);
+  animation: feedbackFade 0.3s ease;
+}
+
+@keyframes feedbackFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Score reveal */
+.finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+}
+
+.finishedLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+}
+
+.scoreRing {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  animation: scoreReveal 0.5s ease;
+}
+
+.scorePass {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 20px rgba(0, 255, 128, 0.3);
+}
+
+.scoreFail {
+  border-color: #ff4040;
+  color: #ff4040;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+@keyframes scoreReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.explanationBox {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(0, 255, 208, 0.05);
+  border-left: 3px solid var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  animation: feedbackFade 0.3s ease;
+}
+
+.explanationTitle {
+  color: var(--neon-cyan);
+  font-weight: bold;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.confidenceIndicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.confidenceValue {
+  color: var(--neon-cyan);
+  font-weight: bold;
+}
+
+.actionRow {
+  margin-top: var(--space-xl);
+  display: flex;
+  justify-content: flex-end;
+  animation: feedbackFade 0.3s ease;
+}

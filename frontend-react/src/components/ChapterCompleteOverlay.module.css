@@ -1,0 +1,52 @@
+.overlayWrap {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,255,204,0.12);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1300;
+  animation: fadeIn 0.5s;
+}
+.heading {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--neon-cyan);
+  margin-bottom: var(--space-xl);
+}
+.scoreLine {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-md);
+}
+.score {
+  color: #0f0;
+  font-weight: bold;
+}
+.flavour {
+  font-size: 1rem;
+  margin-bottom: var(--space-xl);
+  color: var(--neon-magenta);
+}
+.continueBtn {
+  background: var(--neon-cyan);
+  color: #111;
+  border: none;
+  border-radius: var(--ui-control-radius);
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-2xl);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.continueBtn:hover {
+  filter: brightness(1.05);
+}
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

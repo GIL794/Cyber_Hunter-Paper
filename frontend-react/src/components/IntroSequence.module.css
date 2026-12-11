@@ -1,0 +1,415 @@
+/* IntroSequence – mission briefing */
+.introSequence {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-md);
+  overflow: hidden;
+}
+
+.exitOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 100;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards, glitch 0.5s steps(3) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Controls bar */
+.controls {
+  position: fixed;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  z-index: 20;
+}
+
+.skipBtn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-dim);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.skipBtn:hover { border-color: var(--neon-cyan); color: var(--text-primary); }
+.skipBtnProminent { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+
+.audioControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.audioToggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.audioToggle input { display: none; }
+
+.volumeSlider {
+  width: 60px;
+  accent-color: var(--neon-cyan);
+}
+
+/* Mission title */
+.missionTitle {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.missionType {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-magenta);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-xs);
+}
+
+.missionDifficulty {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-sm);
+}
+
+.missionTitle h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.missionDesc {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: var(--space-sm) auto 0;
+}
+
+/* Objectives */
+.objectivesPanel {
+  max-width: 500px;
+  margin-bottom: var(--space-lg);
+}
+
+.objectivesTitle {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--neon-green);
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-xs);
+}
+
+.objectivesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.objectivesList li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.objectivesList li::before {
+  content: '▸ ';
+  color: var(--neon-green);
+}
+
+/* Narrative node */
+.narrativeNode {
+  max-width: 700px;
+  width: 100%;
+}
+
+.characterHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.characterPortrait {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--neon-magenta);
+}
+
+.characterMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.characterName {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.companionBadge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--neon-cyan);
+  margin-left: var(--space-xs);
+}
+
+.characterRole {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.typewriter {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: var(--space-sm);
+}
+
+.dialogueBlock {
+  margin: var(--space-sm) 0;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--neon-magenta);
+}
+
+/* Choices */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.choiceBtn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-dim);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.choiceBtn:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px var(--neon-cyan-40);
+}
+
+.skillCheckTag {
+  display: inline-block;
+  background: rgba(255, 0, 102, 0.15);
+  color: var(--neon-magenta);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-right: var(--space-xs);
+  text-transform: uppercase;
+}
+
+.continueContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.continueBtn {
+  background: var(--neon-cyan);
+  border: none;
+  color: var(--bg-primary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.continueBtn:hover { opacity: 0.85; }
+
+/* Dice overlay */
+.diceOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.rollingResult {
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+.rollingText {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.2em;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* XP floating text */
+.xpGain {
+  position: fixed;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--neon-green);
+  pointer-events: none;
+  animation: floatUp 1s ease forwards;
+  z-index: 60;
+}
+
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-60px); }
+}
+
+/* HUD footer */
+.introHud {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(11, 15, 42, 0.9);
+  border-top: 1px solid var(--border-dim);
+  z-index: 10;
+}
+
+.hudTitle {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+
+.hudNodes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hudNode {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  border: 1px solid var(--border-dim);
+  border-radius: 2px;
+}
+
+.hudNode.active {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+}
+
+.hudLink {
+  width: 20px;
+  height: 1px;
+  background: var(--border-dim);
+}
+
+.hudRiskBar {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.hudRiskFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.riskLow .hudRiskFill {
+  width: 25%;
+  background: var(--neon-green);
+}
+
+.riskMedium .hudRiskFill {
+  width: 55%;
+  background: var(--neon-yellow);
+}
+
+.riskHigh .hudRiskFill {
+  width: 90%;
+  background: var(--neon-magenta);
+}
+
+.hudRiskLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+/* Loading */
+.introLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .introHud {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .missionTitle h1 {
+    font-size: 1.2rem;
+  }
+}

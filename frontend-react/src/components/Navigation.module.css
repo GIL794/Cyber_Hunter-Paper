@@ -1,0 +1,294 @@
+﻿.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 0.9rem;
+  background: rgba(0, 0, 0, 0.7);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.skipLink {
+  position: absolute;
+  top: -100%;
+  left: 0.6rem;
+}
+
+.skipLink:focus {
+  top: 0.35rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+
+.logoSpinner {
+  width: 16px;
+  height: 16px;
+}
+
+.logoText,
+.navLink,
+.navLinkActive,
+.handle,
+.mobileLink,
+.mobileLinkActive {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #00e5ff;
+  text-shadow: 0 0 12px rgba(0,229,255,0.9), 0 0 24px rgba(0,229,255,0.5);
+  max-width: none;
+  transform: none;
+}
+
+.logoText.glitch-text {
+  position: relative;
+  isolation: isolate;
+}
+
+.logoText.glitch-text::after {
+  color: #ff00e5;
+  clip-path: polygon(0 56%, 100% 56%, 100% 100%, 0 100%);
+  transform: translate(4px, 2px);
+  text-shadow: 0 0 12px rgba(255, 0, 229, 0.95), 0 0 26px rgba(255, 0, 229, 0.75), 0 0 34px rgba(255, 0, 229, 0.55);
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.navLink {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.navLinkActive {
+  color: #00e5ff;
+  border-bottom: 2px solid #00e5ff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 0.5rem;
+}
+
+.navLinkAdmin {
+  color: #ff00ff;
+}
+
+.sentinelPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(0,229,255,0.4);
+  color: #00e5ff;
+  background: transparent;
+  font-size: 12px;
+  width: auto;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+
+.sentinelPillOffline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(0,229,255,0.4);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  background: transparent;
+  width: auto;
+  white-space: nowrap;
+}
+
+.lowFxBtn,
+.logoutBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.78);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  padding: 0 0.5rem;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  outline: none;
+}
+
+.infoIcon {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  outline: none;
+}
+
+.lowFxActive {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.lowFxBtn {
+  border: none;
+}
+
+.xpGroup,
+.badgeWrap,
+.navXpBar {
+  display: inline-flex;
+  align-items: center;
+}
+
+.navXpBar {
+  margin-right: 0.6rem;
+}
+
+.navXpBar span {
+  font-size: 13px;
+}
+
+.handle {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.badgeWrap [aria-label^='LVL:'] span {
+  font-size: 13px !important;
+}
+
+.badgeWrap [aria-label^='LVL:'] {
+  background: transparent !important;
+  border: none !important;
+  color: #00e5ff !important;
+  padding: 0.15rem 0.5rem !important;
+  border-radius: 3px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.badgeWrap [aria-label^='LVL:'] span {
+  color: #00e5ff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sentinelPill,
+.sentinelPillOffline,
+.logoutBtn,
+.lowFxBtn,
+.compactPill,
+.compactPillOffline {
+  height: 26px;
+  border-radius: 4px;
+}
+
+.navXpBar div[role='progressbar'] {
+  height: 5px !important;
+  background: rgba(0, 229, 255, 0.12) !important;
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+}
+
+.navXpBar div[role='progressbar'] > div {
+  background: linear-gradient(90deg, #00e5ff, #00ffb3) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.9) !important;
+}
+
+.compactStatus {
+  top: 48px;
+}
+
+.mobileMenu {
+  top: 48px;
+  height: calc(100vh - 48px);
+}
+
+.mobileClose,
+.mobileLogout {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mobileInfo {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.compactStatus {
+  display: none;
+  position: sticky;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.72);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 0.3rem 0.6rem;
+}
+
+.compactLeft,
+.compactRight,
+.compactXp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.compactPill {
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  color: #00e5ff;
+  padding: 0 0.45rem;
+}
+
+.compactPillOffline {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 0 0.45rem;
+}
+
+.compactHandle {
+  color: rgba(255, 255, 255, 0.8);
+}

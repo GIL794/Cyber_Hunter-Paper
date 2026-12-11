@@ -1,0 +1,162 @@
+.open-world-map {
+  background: rgba(0, 8, 6, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-left: 3px solid rgba(0, 229, 255, 0.6);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  min-width: 300px;
+  color: #ffffff;
+  font-family: 'Inter', var(--font-mono);
+  backdrop-filter: blur(12px);
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 1px rgba(0, 229, 255, 0.3) inset;
+}
+
+.map-header {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(0, 229, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bracket {
+  color: rgba(0, 229, 255, 0.4);
+  font-weight: 400;
+  margin: 0 0.2rem;
+}
+
+.map-title {
+  margin: 0;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+}
+
+.link-status {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.link-status.locked {
+  color: #ff4444;
+}
+
+.link-status.idle {
+  color: #00ff88;
+}
+
+.node-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  font-size: 0.75rem;
+}
+
+.node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.node-dot.online {
+  background: #00e5ff;
+  box-shadow: 0 0 6px #00e5ff;
+}
+
+.node-dot.restricted {
+  background: #ff4444;
+  box-shadow: 0 0 6px #ff4444;
+}
+
+.node-name {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.district-badge {
+  font-size: 0.62rem;
+  color: rgba(0, 229, 255, 0.5);
+  letter-spacing: 0.15em;
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.number-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: #00e5ff;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.map-status-row {
+  border-top: 1px solid rgba(0, 229, 255, 0.1);
+  padding-top: 0.35rem;
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  align-items: center;
+}
+
+.breach-value {
+  color: #00ff88;
+}
+
+.breach-value.active {
+  color: #ff4444;
+}
+
+.sentinel-badge {
+  color: #00e5ff;
+  font-weight: 700;
+}
+
+.map-legend {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 1rem;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend-dot-online {
+  color: #00e5ff;
+}
+
+.legend-dot-restricted {
+  color: #ff4444;
+}
+
+/* Hide background city map since we are going for a text-based topology look */
+.city-bg,
+.mission-locations {
+  display: none;
+}

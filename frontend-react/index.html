@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <meta name="theme-color" content="#00ffcc" />
+  <meta name="description"
+    content="Cyber_Hunter: Gamified cybersecurity training platform with AI-powered learning. Master phishing detection, malware analysis, and security skills through interactive scenarios." />
+  <meta name="keywords"
+    content="cybersecurity, training, gamified learning, phishing, malware, security education, AI learning" />
+  <meta name="author" content="Cyber-Hunter Team" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyber-hunter-app.example.com" />
+  <meta property="og:title" content="Cyber_Hunter - Gamified Cybersecurity Training" />
+  <meta property="og:description"
+    content="Master cybersecurity through interactive, gamified scenarios with AI-powered personalization." />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://cyber-hunter-app.example.com" />
+  <meta property="twitter:title" content="Cyber_Hunter - Gamified Cybersecurity Training" />
+  <meta property="twitter:description"
+    content="Master cybersecurity through interactive, gamified scenarios with AI-powered personalization." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Preconnect to API -->
+  <link rel="preconnect" href="http://localhost:8000" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&family=Share+Tech&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet" />
+
+  <title>Cyber_Hunter - Gamified Cybersecurity Training</title>
+
+  <style>
+    /* ─── Reset ───────────────────────────────────────── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', 'Rajdhani', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #0a0a0f;
+      color: #e0e0e8;
+    }
+
+    code {
+      font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    }
+
+    /* ─── Root visibility ──────────────────────────────── */
+    #root {
+      opacity: 1;
+    }
+
+    /* ─── Glitch Text Effect ──────────────────────────── */
+    .glitch-text {
+      position: relative;
+      animation: glitch-skew 4s infinite linear alternate-reverse;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch-text::before {
+      color: #00f0ff;
+      animation: glitch 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      transform: translate(-2px);
+    }
+
+    .glitch-text::after {
+      color: #ff00e5;
+      animation: glitch 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      transform: translate(2px);
+    }
+
+    /* ─── Keyframes ───────────────────────────────────── */
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+
+      20% {
+        transform: translate(-2px, 2px);
+      }
+
+      40% {
+        transform: translate(-2px, -2px);
+      }
+
+      60% {
+        transform: translate(2px, 2px);
+      }
+
+      80% {
+        transform: translate(2px, -2px);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitch-skew {
+      0% {
+        transform: skew(0deg);
+      }
+
+      20% {
+        transform: skew(-1deg);
+      }
+
+      40% {
+        transform: skew(0.5deg);
+      }
+
+      60% {
+        transform: skew(-0.5deg);
+      }
+
+      80% {
+        transform: skew(1deg);
+      }
+
+      100% {
+        transform: skew(0deg);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes gridDrift {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 0 -400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <noscript>
+    <div style="text-align: center; padding: 50px; color: #00ffcc;">
+      <h1>JavaScript Required</h1>
+      <p>You need to enable JavaScript to run this application.</p>
+    </div>
+  </noscript>
+
+  <!-- React App Root -->
+  <div id="root"></div>
+
+  <!-- Modal Portal Root -->
+  <div id="modal-root"></div>
+
+  <!-- Vite entry point -->
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+
+</html>

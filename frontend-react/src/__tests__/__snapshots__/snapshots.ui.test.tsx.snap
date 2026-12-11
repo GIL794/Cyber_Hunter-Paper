@@ -1,0 +1,443 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DataTicker snapshots > renders items 1`] = `
+<div
+  aria-label="Data feed"
+  class="_ticker_3e3768"
+  role="marquee"
+>
+  <div
+    class="_track_3e3768"
+    style="--ticker-speed: 60s;"
+  >
+    <span
+      class="_item_3e3768"
+    >
+      Alpha
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+    <span
+      class="_item_3e3768"
+    >
+      Bravo
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+    <span
+      class="_item_3e3768"
+    >
+      Charlie
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+    <span
+      class="_item_3e3768"
+    >
+      Alpha
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+    <span
+      class="_item_3e3768"
+    >
+      Bravo
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+    <span
+      class="_item_3e3768"
+    >
+      Charlie
+    </span>
+    <span
+      class="_separator_3e3768"
+    >
+       ◆ 
+    </span>
+  </div>
+</div>
+`;
+
+exports[`HudFrame snapshots > default variant 1`] = `
+<div
+  aria-label="TEST FRAME"
+  class="_frame_ac0619"
+  role="region"
+>
+  <div
+    class="_frameBtm_ac0619"
+  />
+  <span
+    class="_title_ac0619 "
+  >
+    TEST FRAME
+  </span>
+  <div
+    class="_frameInner_ac0619"
+  >
+    <p>
+      content
+    </p>
+  </div>
+</div>
+`;
+
+exports[`HudFrame snapshots > magenta variant with glow 1`] = `
+<div
+  aria-label="GLOW"
+  class="_frame_ac0619 _variantMagenta_ac0619 _glow_ac0619"
+  role="region"
+>
+  <div
+    class="_frameBtm_ac0619"
+  />
+  <span
+    class="_title_ac0619 "
+  >
+    GLOW
+  </span>
+  <div
+    class="_frameInner_ac0619"
+  >
+    <span>
+      glow
+    </span>
+  </div>
+</div>
+`;
+
+exports[`LevelUpOverlay snapshots > renders overlay 1`] = `
+<div
+  animate="[object Object]"
+  aria-live="assertive"
+  class="_overlay_b7fb36"
+  exit="[object Object]"
+  initial="[object Object]"
+  role="alert"
+  transition="[object Object]"
+>
+  <h1
+    class="_heading_b7fb36 glitch-text"
+    data-text="LEVEL UP"
+  >
+    LEVEL UP
+  </h1>
+  <span
+    class="_level_b7fb36"
+  >
+    LEVEL 
+    5
+  </span>
+  <p
+    class="_tierText_b7fb36"
+  >
+    LEVEL 
+    4
+     → LEVEL 
+    5
+  </p>
+  <span
+    class="_dismiss_b7fb36"
+  >
+    click to dismiss
+  </span>
+</div>
+`;
+
+exports[`NeonButton snapshots > default props 1`] = `
+<button
+  class="_btn_f0bc40 _md_f0bc40"
+>
+  ACTION
+</button>
+`;
+
+exports[`NeonButton snapshots > disabled state 1`] = `
+<button
+  class="_btn_f0bc40 _md_f0bc40 _disabled_f0bc40"
+  disabled=""
+>
+  OFF
+</button>
+`;
+
+exports[`NeonButton snapshots > loading state 1`] = `
+<button
+  class="_btn_f0bc40 _md_f0bc40 _disabled_f0bc40"
+  disabled=""
+>
+  <div
+    aria-label="Loading"
+    class="_spinnerContainer_983e6b "
+    role="status"
+    style="width: 24px; height: 24px; --spinner-color: currentColor;"
+  >
+    <svg
+      class="_spinnerSvg_983e6b"
+      fill="none"
+      viewBox="0 0 100 100"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="50"
+        cy="50"
+        r="45"
+        stroke="var(--spinner-color)"
+        stroke-opacity="0.2"
+        stroke-width="2"
+      />
+      <line
+        stroke="var(--spinner-color)"
+        stroke-linecap="round"
+        stroke-width="4"
+        x1="50"
+        x2="50"
+        y1="15"
+        y2="35"
+      />
+      <line
+        stroke="var(--spinner-color)"
+        stroke-linecap="round"
+        stroke-width="4"
+        x1="50"
+        x2="50"
+        y1="65"
+        y2="85"
+      />
+      <line
+        stroke="var(--spinner-color)"
+        stroke-linecap="round"
+        stroke-width="4"
+        x1="15"
+        x2="35"
+        y1="50"
+        y2="50"
+      />
+      <line
+        stroke="var(--spinner-color)"
+        stroke-linecap="round"
+        stroke-width="4"
+        x1="65"
+        x2="85"
+        y1="50"
+        y2="50"
+      />
+      <path
+        class="_pointer_983e6b"
+        d="M50 5 L56 18 L50 24 L44 18 Z"
+        fill="var(--spinner-color)"
+      />
+      <circle
+        class="_centerDot_983e6b"
+        cx="50"
+        cy="50"
+        fill="var(--spinner-color)"
+        r="8"
+      />
+    </svg>
+  </div>
+</button>
+`;
+
+exports[`ProgressRing snapshots > default ring 1`] = `
+<div
+  aria-label="66% progress"
+  aria-valuemax="100"
+  aria-valuemin="0"
+  aria-valuenow="66"
+  class="_wrapper_70bf2a"
+  role="progressbar"
+  style="width: 80px; height: 80px;"
+>
+  <svg
+    class="_svg_70bf2a"
+    height="80"
+    width="80"
+  >
+    <circle
+      class="_bgRing_70bf2a"
+      cx="40"
+      cy="40"
+      r="38"
+      stroke-width="4"
+    />
+    <circle
+      class="_progressRing_70bf2a"
+      cx="40"
+      cy="40"
+      r="38"
+      stroke-dasharray="238.76104167282426"
+      stroke-dashoffset="81.17875416876024"
+      stroke-linecap="round"
+      stroke-width="4"
+    />
+  </svg>
+  <span
+    class="_label_70bf2a"
+  >
+    66%
+  </span>
+</div>
+`;
+
+exports[`ProgressRing snapshots > magenta variant 1`] = `
+<div
+  aria-label="100% progress"
+  aria-valuemax="100"
+  aria-valuemin="0"
+  aria-valuenow="100"
+  class="_wrapper_70bf2a"
+  role="progressbar"
+  style="width: 120px; height: 120px;"
+>
+  <svg
+    class="_svg_70bf2a"
+    height="120"
+    width="120"
+  >
+    <circle
+      class="_bgRing_70bf2a"
+      cx="60"
+      cy="60"
+      r="58"
+      stroke-width="4"
+    />
+    <circle
+      class="_progressRing_70bf2a _magenta_70bf2a"
+      cx="60"
+      cy="60"
+      r="58"
+      stroke-dasharray="364.424747816416"
+      stroke-dashoffset="0"
+      stroke-linecap="round"
+      stroke-width="4"
+    />
+  </svg>
+</div>
+`;
+
+exports[`StatBadge snapshots > default variant 1`] = `
+<div
+  aria-label="Score: 42"
+  class="_badge_cfb0ff _borderBottom_cfb0ff"
+>
+  <span
+    class="_label_cfb0ff"
+  >
+    Score
+  </span>
+  <span
+    class="_value_cfb0ff"
+  >
+    42
+  </span>
+</div>
+`;
+
+exports[`StatBadge snapshots > magenta variant with icon 1`] = `
+<div
+  aria-label="Stars: 5"
+  class="_badge_cfb0ff _borderBottom_cfb0ff _magenta_cfb0ff"
+>
+  <span
+    aria-hidden="true"
+    class="_icon_cfb0ff"
+  >
+    <span>
+      ★
+    </span>
+  </span>
+  <span
+    class="_label_cfb0ff"
+  >
+    Stars
+  </span>
+  <span
+    class="_value_cfb0ff"
+  >
+    5
+  </span>
+</div>
+`;
+
+exports[`TerminalText snapshots > default render 1`] = `
+<span
+  class="_wrapper_bcef52 _green_bcef52"
+>
+  <span
+    class="_prefix_bcef52"
+  >
+    &gt; 
+  </span>
+</span>
+`;
+
+exports[`XPBar snapshots > default state 1`] = `
+<div
+  class="_wrapper_733254"
+>
+  <div
+    class="_label_733254"
+  >
+    <span>
+      LVL 
+      3
+    </span>
+    <span>
+      250
+      /
+      1000
+       XP
+    </span>
+  </div>
+  <div
+    aria-label="Level 3 experience: 250 of 1000 XP"
+    aria-valuemax="1000"
+    aria-valuemin="0"
+    aria-valuenow="250"
+    class="_track_733254 _trackMd_733254"
+    role="progressbar"
+  >
+    <div
+      class="_fill_733254 _fillAnimated_733254"
+      style="width: 25%;"
+    />
+  </div>
+</div>
+`;
+
+exports[`XPBar snapshots > small variant 1`] = `
+<div
+  class="_wrapper_733254"
+>
+  <div
+    aria-label="Level 1 experience: 100 of 500 XP"
+    aria-valuemax="500"
+    aria-valuemin="0"
+    aria-valuenow="100"
+    class="_track_733254 _trackSm_733254"
+    role="progressbar"
+  >
+    <div
+      class="_fill_733254 _fillAnimated_733254"
+      style="width: 20%;"
+    />
+  </div>
+</div>
+`;

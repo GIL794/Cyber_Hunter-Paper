@@ -1,0 +1,49 @@
+.quiz {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.questionText {
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-lg);
+  text-transform: uppercase;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.optionBtn {
+  text-align: left !important;
+  justify-content: flex-start !important;
+  padding: var(--space-md) !important;
+}
+
+.finished {
+  text-align: center;
+  color: var(--neon-magenta);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+}
+
+.score {
+  font-size: 64px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.sub {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}

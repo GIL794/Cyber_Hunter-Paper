@@ -1,0 +1,385 @@
+/* Landing Page — "Enter the Grid" */
+
+.landing {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-primary);
+  --landing-speed-factor: 0.9;
+}
+
+/* Animated grid background */
+.gridBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--border-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridDrift calc(60s * var(--landing-speed-factor)) linear infinite;
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 -400px;
+  }
+}
+
+/* Floating particles */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  opacity: 0.3;
+  animation: float calc(8s * var(--landing-speed-factor)) ease-in-out infinite;
+}
+
+.particle:nth-child(2) {
+  left: 15%;
+  top: 20%;
+  animation-duration: calc(10s * var(--landing-speed-factor));
+  animation-delay: calc(1s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(3) {
+  left: 30%;
+  top: 60%;
+  animation-duration: calc(7s * var(--landing-speed-factor));
+  animation-delay: calc(2s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(4) {
+  left: 50%;
+  top: 30%;
+  animation-duration: calc(12s * var(--landing-speed-factor));
+  animation-delay: calc(0.5s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(5) {
+  left: 70%;
+  top: 70%;
+  animation-duration: calc(9s * var(--landing-speed-factor));
+  animation-delay: calc(3s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(6) {
+  left: 85%;
+  top: 15%;
+  animation-duration: calc(11s * var(--landing-speed-factor));
+  animation-delay: calc(1.5s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(7) {
+  left: 10%;
+  top: 80%;
+  animation-duration: calc(6s * var(--landing-speed-factor));
+  animation-delay: calc(4s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(8) {
+  left: 60%;
+  top: 50%;
+  animation-duration: calc(8s * var(--landing-speed-factor));
+  animation-delay: calc(2.5s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(9) {
+  left: 90%;
+  top: 40%;
+  animation-duration: calc(10s * var(--landing-speed-factor));
+  animation-delay: calc(0s * var(--landing-speed-factor));
+}
+
+.particle:nth-child(10) {
+  left: 40%;
+  top: 90%;
+  animation-duration: calc(7s * var(--landing-speed-factor));
+  animation-delay: calc(3.5s * var(--landing-speed-factor));
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-40px) translateX(-5px);
+    opacity: 0.3;
+  }
+
+  75% {
+    transform: translateY(-20px) translateX(8px);
+    opacity: 0.5;
+  }
+}
+
+/* Ticker wrapper */
+.tickerWrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  gap: var(--space-lg);
+}
+
+/* Title: same glitch-text style as nav logo (effects.css .glitch-text) */
+.title {
+  font-size: var(--text-5xl);
+  letter-spacing: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+}
+
+.tagline {
+  min-height: 2em;
+}
+
+.body {
+  font-family: var(--font-primary);
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.ctaWrap {
+  margin-top: var(--space-md);
+}
+
+/* Feature cards row */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+  justify-content: center;
+  max-width: 800px;
+  margin: var(--space-xl) auto 0;
+  align-items: stretch;
+}
+
+.featureWrapper {
+  display: flex;
+  height: 100%;
+}
+
+.featureCard {
+  flex: 1;
+  width: 220px;
+  text-align: center;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.featureIcon {
+  color: var(--neon-cyan);
+  margin-bottom: var(--space-sm);
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-xs);
+  min-height: 2.5em;
+  /* Ensure same vertical start for descriptions */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureDesc {
+  font-family: var(--font-primary);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* What you'll master (Phase 6) */
+.whatYouMaster {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+.sectionHeading {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 var(--space-md);
+}
+
+.masterList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.masterItem {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: var(--space-xs) 0;
+  line-height: 1.4;
+}
+
+/* Learning journey strip (Phase 6) */
+.journeyStrip {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-lg) var(--space-lg);
+  text-align: center;
+}
+
+.journeySteps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.journeyStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.journeyLabel {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--neon-magenta);
+  text-transform: uppercase;
+}
+
+.journeyTime {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.journeyOutcome {
+  font-family: var(--font-primary);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.journeyArrow {
+  color: var(--border-dim);
+  font-size: var(--text-lg);
+  margin-top: var(--space-xs);
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-dim);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.footer a,
+.footerLink {
+  color: var(--neon-cyan);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+
+.footerLink:hover {
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.footer a:hover {
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.footerDot {
+  opacity: 0.3;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+}

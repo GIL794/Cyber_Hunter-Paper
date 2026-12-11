@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════════════════
+   CYBER HUNTER — Design Tokens
+   Single source of truth for colours, spacing, typography, timing.
+   Imported by index.css before any component styles.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Background Layers ── */
+  --bg-primary:       #0a0a0f;
+  --bg-secondary:     #0d0d14;
+  --bg-tertiary:      #12121a;
+  --bg-overlay:       rgba(10, 10, 15, 0.85);
+
+  /* ── Neon Accents ── */
+  --neon-cyan:        #00f0ff;
+  --neon-cyan-dim:    #00a5b0;
+  --neon-cyan-glow:   rgba(0, 240, 255, 0.3);
+  --neon-magenta:     #ff00e5;
+  --neon-magenta-dim: #b300a0;
+  --neon-magenta-glow:rgba(255, 0, 229, 0.3);
+  --neon-yellow:      #f5ff00;
+  --neon-yellow-dim:  #b3ba00;
+  --neon-yellow-glow: rgba(245, 255, 0, 0.3);
+  --neon-green:       #00ff66;
+  --neon-green-glow:  rgba(0, 255, 102, 0.3);
+  --neon-red:         #ff0040;
+  --neon-red-glow:    rgba(255, 0, 64, 0.3);
+  --neon-orange:      #ff4400;
+  --neon-orange-dim:  #b33000;
+  --neon-orange-glow: rgba(255, 68, 0, 0.3);
+
+  /* ── Text ── */
+  --text-primary:     #f0f0f5;
+  --text-secondary:   #a0a0b8;
+  --text-accent:      var(--neon-cyan);
+  --text-terminal:    #00ff66;
+
+  /* ── Borders & Lines ── */
+  --border-dim:       rgba(0, 240, 255, 0.2);
+  --border-medium:    rgba(0, 240, 255, 0.35);
+  --border-bright:    rgba(0, 240, 255, 0.65);
+
+  /* ── Scanline overlay ── */
+  --scanline-colour:  rgba(0, 240, 255, 0.03);
+  --scanline-size:    4px;
+
+  /* ── Spacing Scale (4px base) ── */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   12px;
+  --space-lg:   16px;
+  --space-xl:   24px;
+  --space-2xl:  32px;
+  --space-3xl:  48px;
+
+  /* ── Typography ── */
+  --font-primary:     'Rajdhani', 'Share Tech', 'Segoe UI', sans-serif;
+  --font-mono:        'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-display:     'Orbitron', 'Rajdhani', sans-serif;
+
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   2rem;
+  --text-4xl:   2.5rem;
+  --text-5xl:   3.5rem;
+
+  /* ── Timing ── */
+  --transition-fast:    150ms ease;
+  --transition-normal:  250ms ease;
+  --transition-slow:    400ms ease;
+  --transition-glitch:  50ms steps(3);
+
+  /* ── Z-Index Scale ── */
+  --z-base:       1;
+  --z-dropdown:   10;
+  --z-sticky:     20;
+  --z-overlay:    30;
+  --z-modal:      40;
+  --z-toast:      50;
+  --z-hud:        60;
+
+  /* ── Layout ── */
+  --max-width:    1600px;
+
+  /* ── Border Radius ── */
+  --radius-sm:    2px;
+  --radius-md:    4px;
+  --radius-lg:    8px;
+
+  /* ── UI Consistency Primitives ── */
+  --ui-card-padding: var(--space-lg);
+  --ui-card-radius: var(--radius-lg);
+  --ui-card-border: 1px solid var(--border-medium);
+  --ui-control-height: 44px;
+  --ui-control-radius: var(--radius-md);
+  --ui-badge-radius: 999px;
+  --ui-progress-height: 6px;
+
+  /* ── Shadows ── */
+  --shadow-neon-cyan:    0 0 10px var(--neon-cyan-glow), 0 0 30px var(--neon-cyan-glow);
+  --shadow-neon-magenta: 0 0 10px var(--neon-magenta-glow), 0 0 30px var(--neon-magenta-glow);
+  --shadow-neon-yellow:  0 0 10px var(--neon-yellow-glow), 0 0 30px var(--neon-yellow-glow);
+  --shadow-neon-green:   0 0 10px var(--neon-green-glow), 0 0 30px var(--neon-green-glow);
+  --shadow-neon-red:     0 0 10px var(--neon-red-glow), 0 0 30px var(--neon-red-glow);
+  --shadow-neon-orange:  0 0 10px var(--neon-orange-glow), 0 0 30px var(--neon-orange-glow);
+  --shadow-card:         0 4px 20px rgba(0, 0, 0, 0.5);
+
+  /* ── Focus Indicator ── */
+  --focus-ring:          0 0 0 2px var(--neon-cyan), 0 0 8px var(--neon-cyan-glow);
+}
+
+/* Global focus-visible style for interactive elements */
+*:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}

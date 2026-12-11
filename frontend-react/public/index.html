@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <meta name="theme-color" content="#00ffcc" />
+  <meta name="description"
+    content="Cyber-Hunter: Gamified cybersecurity training platform with AI-powered learning. Master phishing detection, malware analysis, and security skills through interactive scenarios." />
+  <meta name="keywords"
+    content="cybersecurity, training, gamified learning, phishing, malware, security education, AI learning" />
+  <meta name="author" content="Cyber-Hunter Team" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyber-hunter-app.example.com" />
+  <meta property="og:title" content="Cyber-Hunter - Gamified Cybersecurity Training" />
+  <meta property="og:description"
+    content="Master cybersecurity through interactive, gamified scenarios with AI-powered personalization." />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://cyber-hunter-app.example.com" />
+  <meta property="twitter:title" content="Cyber-Hunter - Gamified Cybersecurity Training" />
+  <meta property="twitter:description"
+    content="Master cybersecurity through interactive, gamified scenarios with AI-powered personalization." />
+
+  <!-- Apple Touch Icon (removed missing logo192.png) -->
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+
+  <!-- Manifest -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+  <!-- Preconnect to API -->
+  <link rel="preconnect" href="http://localhost:8000" />
+
+  <!-- Google Fonts - Optional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&family=Share+Tech&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet" />
+
+  <title>Cyber-Hunter - Gamified Cybersecurity Training</title>
+
+  <style>
+    /* ─── Reset ───────────────────────────────────────── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', 'Rajdhani', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #0a0a0f;
+      color: #e0e0e8;
+    }
+
+    code {
+      font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    }
+
+    /* ─── FOUC prevention ─────────────────────────────── */
+    #root {
+      opacity: 0;
+      transition: opacity 0.3s ease-in;
+    }
+
+    #root.loaded {
+      opacity: 1;
+    }
+
+    /* ─── Loading screen ──────────────────────────────── */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      gap: 24px;
+      overflow: hidden;
+      transition: opacity 0.3s ease-out;
+    }
+
+    #loading-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animated grid — same as landing page */
+    #loading-screen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridDrift 60s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Crosshair logo wrapper spins ───────────────── */
+    .loading-logo-wrap {
+      position: relative;
+      z-index: 1;
+      width: 90px;
+      height: 90px;
+      animation: spin 3s linear infinite;
+    }
+
+    .loading-logo {
+      width: 100%;
+      height: 100%;
+    }
+
+    .loading-text {
+      position: relative;
+      z-index: 1;
+      font-family: 'Orbitron', 'Rajdhani', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #00f0ff 50%, #ff00e5 50%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 0 6px rgba(0, 240, 255, 0.3)) drop-shadow(0 0 12px rgba(0, 240, 255, 0.3)) drop-shadow(0 0 6px rgba(255, 0, 229, 0.3)) drop-shadow(0 0 18px rgba(255, 0, 229, 0.3));
+    }
+
+    /* ─── Glitch Text Effect ──────────────────────────── */
+    .glitch-text {
+      position: relative;
+      animation: glitch-skew 4s infinite linear alternate-reverse;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch-text::before {
+      color: #00f0ff;
+      animation: glitch 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      transform: translate(-2px);
+    }
+
+    .glitch-text::after {
+      color: #ff00e5;
+      animation: glitch 0.3s infinite linear alternate-reverse;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      transform: translate(2px);
+    }
+
+    /* ─── Keyframes ───────────────────────────────────── */
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+
+      20% {
+        transform: translate(-2px, 2px);
+      }
+
+      40% {
+        transform: translate(-2px, -2px);
+      }
+
+      60% {
+        transform: translate(2px, 2px);
+      }
+
+      80% {
+        transform: translate(2px, -2px);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitch-skew {
+      0% {
+        transform: skew(0deg);
+      }
+
+      20% {
+        transform: skew(-1deg);
+      }
+
+      40% {
+        transform: skew(0.5deg);
+      }
+
+      60% {
+        transform: skew(-0.5deg);
+      }
+
+      80% {
+        transform: skew(1deg);
+      }
+
+      100% {
+        transform: skew(0deg);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes gridDrift {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 0 -400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <noscript>
+    <div style="text-align: center; padding: 50px; color: #00ffcc;">
+      <h1>JavaScript Required</h1>
+      <p>You need to enable JavaScript to run this application.</p>
+    </div>
+  </noscript>
+
+  <div id="loading-screen">
+    <div class="loading-logo-wrap">
+      <svg class="loading-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="#00f0ff" stroke-width="2" fill="none" opacity="0.25" />
+        <line x1="50" y1="15" x2="50" y2="35" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" />
+        <line x1="50" y1="65" x2="50" y2="85" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" />
+        <line x1="15" y1="50" x2="35" y2="50" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" />
+        <line x1="65" y1="50" x2="85" y2="50" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" />
+        <path d="M50 5 L56 18 L50 24 L44 18 Z" fill="#00f0ff" />
+        <circle cx="50" cy="50" r="8" fill="#00f0ff" />
+      </svg>
+    </div>
+    <div class="loading-text glitch-text" data-text="CYBER_HUNTER">CYBER_HUNTER</div>
+  </div>
+
+  <!-- React App Root -->
+  <div id="root"></div>
+
+  <!-- Modal Portal Root -->
+  <div id="modal-root"></div>
+
+  <!-- Loading Script -->
+  <script>
+    // Hide loading screen when React app is ready
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var loadingScreen = document.getElementById('loading-screen');
+        var root = document.getElementById('root');
+
+        if (loadingScreen && root) {
+          loadingScreen.classList.add('fade-out');
+          root.classList.add('loaded');
+
+          // Remove loading screen from DOM after fade
+          setTimeout(function () {
+            if (loadingScreen.parentNode) {
+              loadingScreen.parentNode.removeChild(loadingScreen);
+            }
+          }, 300);
+        }
+      }, 500);
+    });
+
+    // Fallback: Remove loading screen after 5 seconds if React hasn't loaded
+    setTimeout(function () {
+      var loadingScreen = document.getElementById('loading-screen');
+      if (loadingScreen) {
+        loadingScreen.style.display = 'none';
+      }
+    }, 5000);
+  </script>
+</body>
+
+</html>

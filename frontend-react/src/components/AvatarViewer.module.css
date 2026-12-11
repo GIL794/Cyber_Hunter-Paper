@@ -1,0 +1,696 @@
+/* AvatarViewer — Modular Exosuit Rig */
+/* Root container used by AvatarViewer.tsx */
+.avatarViewer {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  height: clamp(480px, 70vh, 780px);
+  margin: 0 auto;
+  border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent);
+  background:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, rgba(10, 15, 30, 1) 0%, rgba(2, 4, 8, 1) 100%);
+  background-size: 30px 30px, 30px 30px, 100% 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 4px;
+  clip-path: polygon(0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px));
+  box-shadow:
+    inset 0 0 100px rgba(0, 0, 0, 0.8),
+    0 0 40px color-mix(in srgb, var(--tc) 15%, transparent),
+    inset 0 0 2px color-mix(in srgb, var(--tc) 30%, transparent);
+}
+
+.avatarSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Base body silhouette — visible for all slots */
+.silhouette {
+  fill: rgba(0, 212, 255, 0.12);
+  stroke: color-mix(in srgb, var(--tc) 35%, transparent);
+  stroke-width: 1.2;
+  transition: fill 0.2s ease;
+}
+
+/* Equipped slot overlay — default */
+.equipped {
+  fill: rgba(0, 212, 255, 0.35);
+  stroke: var(--neon-cyan);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+}
+
+/* Rarity-based overlay colours so wearables are visible */
+.common {
+  fill: rgba(180, 180, 200, 0.4);
+  stroke: rgba(200, 200, 220, 0.8);
+  stroke-width: 1.2;
+}
+.rare {
+  fill: rgba(0, 180, 255, 0.4);
+  stroke: var(--neon-cyan);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.35));
+}
+.epic {
+  fill: rgba(180, 0, 255, 0.35);
+  stroke: var(--neon-magenta, #ff00ff);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 255, 0.4));
+}
+.legendary {
+  fill: rgba(255, 200, 0, 0.3);
+  stroke: var(--neon-yellow, #ffff00);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.5));
+}
+
+.viewer {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  height: clamp(480px, 70vh, 780px);
+  margin: 0 auto;
+  border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent);
+  background:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, rgba(10, 15, 30, 1) 0%, rgba(2, 4, 8, 1) 100%);
+  background-size: 30px 30px, 30px 30px, 100% 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 4px;
+  clip-path: polygon(0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px));
+  box-shadow:
+    inset 0 0 100px rgba(0, 0, 0, 0.8),
+    0 0 40px color-mix(in srgb, var(--tc) 15%, transparent),
+    inset 0 0 2px color-mix(in srgb, var(--tc) 30%, transparent);
+}
+
+/* Background Depth aura — Inspired by higher-quality character previews */
+.cyberAura {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 400px;
+  height: 400px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--tc) 15%, transparent) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 1;
+  opacity: 0.6;
+  animation: auraPulse 6s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.bgHex {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(30deg, color-mix(in srgb, var(--tc) 7%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--tc) 7%, transparent) 87.5%),
+    linear-gradient(150deg, color-mix(in srgb, var(--tc) 7%, transparent) 12%, transparent 12.5%, transparent 87%, color-mix(in srgb, var(--tc) 7%, transparent) 87.5%);
+  background-size: 28px 48px;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  opacity: 0.35;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.2) 2px, rgba(0, 0, 0, 0.2) 4px);
+}
+
+.scanBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  z-index: 23;
+  height: 3px;
+  opacity: 0.54;
+  background: linear-gradient(90deg, transparent 8%, color-mix(in srgb, var(--tc) 52%, transparent) 32%, var(--tc) 50%, color-mix(in srgb, var(--tc) 52%, transparent) 68%, transparent 92%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tc) 45%, transparent);
+  animation: scanSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes scanSweep {
+  0% { top: -6px; }
+  50% { top: 100%; }
+  100% { top: -6px; }
+}
+
+.digitalRain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--tc) 10%, transparent), transparent 65%);
+}
+
+.companionActive .digitalRain {
+  opacity: 0.22;
+}
+
+.companionActive .scanBar {
+  opacity: 0.78;
+}
+
+.hudTop {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.hudId {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--tc);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hudMeta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--tc);
+  opacity: 0.6;
+  margin-top: var(--space-xs);
+}
+
+/* AI Panel - matching the bottom overlay in the screenshot */
+.blueprintPart {
+  stroke-width: 1.4px;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+  animation: blueprintReveal 2s ease-out forwards, glowPulse 3s infinite;
+}
+
+@keyframes blueprintReveal {
+  from { stroke-dashoffset: 200; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 1px var(--tc)); }
+  50% { filter: drop-shadow(0 0 4px var(--tc)); }
+}
+
+.aiPanel {
+  position: absolute;
+  left: var(--space-lg);
+  bottom: var(--space-lg);
+  width: 220px;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  border-left: 2px solid var(--tc);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.aiHeader {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--tc);
+  opacity: 0.6;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.aiName {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--tc);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: var(--space-xs) 0;
+}
+
+.aiMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: #00ff88;
+  letter-spacing: 0.5px;
+}
+
+.aiTierLabel {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: var(--tc);
+  opacity: 0.55;
+  margin-top: var(--space-xs);
+}
+
+.aiBond {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--tc);
+  opacity: 0.8;
+}
+
+.hudBot {
+  position: absolute;
+  left: var(--space-lg);
+  bottom: calc(var(--space-2xl) + var(--space-xl) + var(--space-xs));
+  z-index: 90;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--tc);
+}
+
+.hudBotRight {
+  position: absolute;
+  right: var(--space-lg);
+  bottom: calc(var(--space-2xl) + var(--space-xl) + var(--space-xs));
+  z-index: 90;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--tc);
+  opacity: 0.4;
+}
+
+.depthHardEdge {
+  filter: drop-shadow(0 0 1px var(--tc)) drop-shadow(0 0 4px color-mix(in srgb, var(--tc) 30%, transparent));
+}
+
+.depthSoftGlow {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tc) 52%, transparent));
+}
+
+.depthSubsurface {
+  mix-blend-mode: screen;
+}
+
+.depthOcclusion {
+  mix-blend-mode: multiply;
+}
+
+.rareLegendaryEdge {
+  animation: legendaryFlow 2.8s linear infinite;
+}
+
+.rareEpicEdge {
+  animation: epicFlow 3.8s linear infinite;
+}
+
+@keyframes legendaryFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -90; }
+}
+
+@keyframes epicFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -46; }
+}
+
+.droneT1,
+.droneT2,
+.droneT3 {
+  transform-origin: 164px 38px;
+  animation: droneFloat 5s ease-in-out infinite;
+}
+
+@keyframes droneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.droneRing {
+  animation: ringDashRotate 4s linear infinite;
+}
+
+@keyframes ringDashRotate {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -34; }
+}
+
+.droneTether {
+  animation: tetherBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes tetherBlink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+.dronePulse {
+  animation: dronePulse 2.2s ease-out infinite;
+}
+
+@keyframes dronePulse {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.callouts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.leftCalls, .rightCalls {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+}
+
+.rightCalls { right: 0; padding-right: var(--space-lg); width: 35%; }
+
+.leftCalls { left: 0; padding-left: var(--space-lg); width: 35%; }
+
+.call {
+  position: absolute;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.cLabel {
+  font-size: 0.5rem;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-xs);
+}
+
+.cValue {
+  font-size: 0.7rem;
+  color: var(--tc);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--tc), transparent 50%);
+  white-space: nowrap;
+}
+
+.call::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  background: color-mix(in srgb, var(--tc), transparent 60%);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--tc), transparent 80%);
+  z-index: -1;
+  top: 50%;
+  pointer-events: none;
+}
+
+.leftCalls .call::before {
+  left: 100%;
+  transform-origin: left center;
+  margin-left: var(--space-md);
+  width: 80px; /* Longer lines */
+}
+
+.rightCalls .call {
+  align-items: flex-end;
+}
+
+.rightCalls .call::before {
+  right: 100%;
+  transform-origin: right center;
+  margin-right: var(--space-md);
+  width: 80px; /* Longer lines */
+}
+
+.cHead { top: 12%; left: 5%; }
+.cHead::before { transform: rotate(-12deg); width: 110px; }
+
+.cComp { top: 24%; left: 2%; }
+.cComp::before { transform: rotate(-18deg); width: 140px; }
+
+.cTorso { top: 40%; left: 4%; }
+.cTorso::before { transform: rotate(0deg); width: 90px; }
+
+.cArms { top: 58%; left: 8%; }
+.cArms::before { transform: rotate(15deg); width: 70px; }
+
+.cLegs { top: 70%; right: 8%; }
+.cLegs::before { transform: rotate(10deg); width: 80px; }
+
+.cBoots { top: 88%; right: 5%; }
+.cBoots::before { transform: rotate(25deg); width: 120px; }
+
+.cRear { top: 38%; right: 2%; }
+.cRear::before { transform: rotate(-10deg); width: 140px; }
+
+.cExtra { top: 18%; right: 4%; }
+.cExtra::before { transform: rotate(-22deg); width: 110px; }
+
+.cComp::before,
+.cTorso::before,
+.cFeet::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--tc);
+  opacity: 0.6;
+}
+
+.slotStateDot {
+  r: 2.2;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.9));
+}
+
+.energyNode {
+  animation: energyPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes energyPulse {
+  0% {
+    opacity: 0.5;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.45);
+  }
+  100% {
+    opacity: 0.5;
+    filter: brightness(1);
+  }
+}
+
+.circuitTrace {
+  animation: traceFlow 3s linear infinite;
+}
+
+@keyframes traceFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+.visorGlow {
+  animation: visorFlicker 4s ease-in-out infinite;
+}
+
+@keyframes visorFlicker {
+  0% { opacity: 0.7; }
+  35% { opacity: 1; }
+  50% { opacity: 0.4; }
+  70% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+.structuralDetail {
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.groundRing {
+  transform-origin: 100px 350px;
+  animation: ringRotate 8s linear infinite;
+}
+
+@keyframes ringRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.armorShimmer {
+  animation: shimmerSlide 5s ease-in-out infinite;
+}
+
+@keyframes shimmerSlide {
+  0% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+}
+
+.tacticalMode .cFeet,
+.tacticalMode .cComp {
+  display: none;
+}
+
+.aiPanel {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 18;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--tc) 34%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 10%, rgba(0, 0, 0, 0.85)) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.aiTitle {
+  grid-column: 1 / -1;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: var(--tc);
+  opacity: 0.7;
+  font-family: var(--font-mono);
+}
+
+.aiName {
+  font-size: 10px;
+  color: #dce4ef;
+  font-family: var(--font-mono);
+  letter-spacing: 0.8px;
+}
+
+.aiState,
+.aiTier,
+.aiBond {
+  font-size: 7px;
+  color: var(--tc);
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.aiState { color: #00ff88; }
+
+.ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 46px;
+  z-index: 15;
+  font-size: 8px;
+  color: var(--tc);
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  text-align: center;
+  opacity: 0.32;
+}
+
+.hudBot {
+  position: absolute;
+  left: 12px;
+  bottom: 64px;
+  z-index: 16;
+  font-size: 8px;
+  color: var(--tc);
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+}
+
+.glitch {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: glitchFx 8s step-end infinite;
+}
+
+@keyframes glitchFx {
+  0%, 93% { opacity: 0; }
+  93.2% { opacity: 1; transform: translateX(-2px); }
+  93.8% { opacity: 0; transform: none; }
+  94.1% { opacity: 1; transform: translateX(3px); }
+  94.7% { opacity: 0; transform: none; }
+}
+
+.cinematicMode {
+  height: clamp(580px, 72vh, 720px);
+}
+
+.tacticalMode {
+  height: clamp(500px, 64vh, 640px);
+}
+
+.compactMode {
+  min-height: 420px;
+  height: clamp(420px, 54vh, 520px);
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .cTag {
+    max-width: clamp(100px, 14vw, 140px);
+  }
+
+  .cFeet {
+    top: auto;
+    bottom: 8%;
+  }
+
+  .cComp {
+    top: 14%;
+  }
+}
+
+@media (max-width: 767px) {
+  .digitalRain,
+  .ticker,
+  .hudTop,
+  .hudMeta {
+    display: none;
+  }
+
+  .callouts {
+    display: none;
+  }
+
+  .slotStateDot {
+    opacity: 1;
+  }
+}

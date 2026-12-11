@@ -1,0 +1,222 @@
+﻿.hub {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.cardsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card {
+  background: rgba(0, 8, 6, 0.62);
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.cardDefault {
+  border-left: 3px solid rgba(0, 229, 255, 0.3);
+}
+
+.cardBeginner {
+  border-left: 3px solid #00e5ff;
+}
+
+.cardIntermediate {
+  border-left: 3px solid #f5c400;
+}
+
+.cardAdvanced {
+  border-left: 3px solid #ff00ff;
+}
+
+.cardInner {
+  padding: 0.5rem 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.missionIcon {
+  font-size: 0.7rem;
+  font-family: monospace;
+  color: #00e5ff;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.cardTitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.88rem;
+  flex: 1;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.metaSpacer {
+  flex: 1;
+}
+
+.diffBadge {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.diffBeginner {
+  color: #00e5ff;
+}
+
+.diffIntermediate {
+  color: #f5c400;
+}
+
+.diffAdvanced,
+.diffExpert {
+  color: #ff00ff;
+}
+
+.completedBadge,
+.inProgressBadge {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.notStartedBadge {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.inProgressBadge {
+  color: #f5c400;
+  border: 1px solid rgba(245, 196, 0, 0.4);
+  background: rgba(245, 196, 0, 0.06);
+}
+
+.completedBadge {
+  color: #00ffb3;
+  border: 1px solid rgba(0, 255, 179, 0.4);
+  background: rgba(0, 255, 179, 0.06);
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border: none;
+  border-top: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.playBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  border-radius: 4px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  outline: none;
+  padding: 0.4rem 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.playBtn:hover {
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.dossierIcon {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.progressBadge,
+.activeBadge {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.68rem;
+}
+
+.cardLocked {
+  opacity: 0.55;
+}
+
+.dossierModal {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+}
+
+.dossierTitle {
+  color: #00e5ff;
+}
+
+.dossierSynopsis,
+.dossierObjectives,
+.dossierSources {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cardInner:focus-visible,
+.playBtn:focus-visible,
+.dossierIcon:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}

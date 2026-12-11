@@ -1,0 +1,54 @@
+.ai-companion-widget {
+  background: linear-gradient(135deg, var(--bg-secondary) 60%, var(--bg-tertiary) 100%);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  padding: var(--ui-card-padding);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.npc-avatar img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--neon-cyan);
+  background: var(--bg-secondary);
+}
+
+.npc-info {
+  flex: 1;
+}
+
+.npc-actions button {
+  min-height: var(--ui-control-height);
+  background: var(--neon-cyan);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: var(--ui-control-radius);
+  padding: 0 var(--space-lg);
+  margin-right: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.npc-actions button:hover {
+  background: var(--bg-tertiary);
+  color: var(--neon-cyan);
+}
+
+.npc-tier-1 .npc-avatar img {
+  border-color: #00fff7;
+}
+.npc-tier-2 .npc-avatar img {
+  border-color: var(--neon-magenta);
+}
+.npc-tier-3 .npc-avatar img {
+  border-color: var(--neon-yellow);
+}

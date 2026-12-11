@@ -1,0 +1,542 @@
+.canvasContainer {
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - 78px);
+    min-height: calc(100dvh - 78px);
+    background-color: var(--bg-primary);
+    overflow: hidden;
+    user-select: none;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.loadingOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    background: rgba(2, 3, 8, 0.88);
+    color: var(--neon-cyan);
+    font-family: var(--font-mono);
+    pointer-events: none;
+}
+
+.loadingSpinner {
+    width: 54px;
+    height: 54px;
+    border: 3px solid rgba(0, 240, 255, 0.25);
+    border-top-color: var(--neon-cyan);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.loadingTitle {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.loadingSubtitle {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.05em;
+}
+
+.loadingProgress {
+    margin-top: var(--space-xs);
+    font-size: 13px;
+    color: var(--neon-magenta);
+    font-weight: 700;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Base Crosshair */
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.crosshair::before,
+.crosshair::after {
+    content: '';
+    position: absolute;
+    background: rgba(0, 240, 255, 0.7);
+}
+
+.crosshair::before {
+    width: 4px;
+    height: 1px;
+    left: -4px;
+}
+
+.crosshair::after {
+    width: 4px;
+    height: 1px;
+    right: -4px;
+}
+
+.crosshairDot {
+    width: 2px;
+    height: 2px;
+    background-color: var(--neon-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.crosshairDotTargeted {
+    width: 6px;
+    height: 6px;
+    background-color: var(--neon-red);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--neon-red), 0 0 24px rgba(255, 0, 64, 0.4);
+    animation: crosshair-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes crosshair-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.7;
+    }
+}
+
+/* Glitch Warning Popups */
+.hudWarning {
+    position: absolute;
+    top: clamp(5.5rem, 12vh, 7.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--neon-green);
+    font-family: var(--font-mono);
+    font-size: clamp(var(--text-xs), 1.2vw, var(--text-sm));
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgba(0, 255, 102, 0.45);
+    background: rgba(6, 10, 16, 0.85);
+    border: 1px solid rgba(0, 255, 102, 0.35);
+    border-radius: var(--ui-badge-radius);
+    padding: var(--space-sm) var(--space-lg);
+    z-index: 20;
+    pointer-events: none;
+    animation: hud-fade 220ms ease-out;
+}
+
+@keyframes hud-fade {
+    0% {
+        transform: translate(-50%, -6px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(-50%) skew(0deg);
+        opacity: 1;
+    }
+}
+
+/* CRT Scanlines Overlay */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.55;
+}
+
+.worldOpsOverlay {
+    position: absolute;
+    top: 60px;
+    left: 12px;
+    background: rgba(5, 15, 20, 0.85);
+    border: 1px solid #00ffcc33;
+    padding: 12px;
+    border-radius: 4px;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    z-index: 15;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.overlayHeader {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #00ffcc;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+    padding-bottom: 0.3rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bracket {
+    color: rgba(0, 229, 255, 0.4);
+    font-weight: 400;
+}
+
+.overlayRow {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0.3rem 0;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    overflow: visible !important;
+}
+
+.overlayLabel {
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.1em;
+}
+
+.overlayValue {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: right;
+}
+
+/* Value Colour Coding */
+.value100 {
+    color: #00e5ff;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+.valueSafe {
+    color: #00ff88;
+    text-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+}
+
+.valueNeutral {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.valueSuspicious {
+    color: #f5c400;
+    text-shadow: 0 0 6px rgba(245, 196, 0, 0.7);
+}
+
+.valueAlert {
+    color: #ff4444;
+    text-shadow: 0 0 8px rgba(255, 68, 68, 0.8);
+}
+
+/* Mini Progress Bar Styles */
+.progressBar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.barTrack {
+    background: rgba(255, 255, 255, 0.08);
+    height: 28px;
+    border-radius: 2px;
+    width: 70px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.barFill {
+    height: 100%;
+    transition: width 0.3s ease-out;
+    border-radius: 2px;
+}
+
+/* Hardcoded Robust Status Bar Logic */
+.healthBar {
+    background: repeating-linear-gradient(90deg, #00ff88 0px, #00ff88 6px, transparent 6px, transparent 9px) !important;
+    box-shadow: 0 0 10px #00ff88 !important;
+}
+
+.firewallBar {
+    background: repeating-linear-gradient(90deg, #00cfff 0px, #00cfff 6px, transparent 6px, transparent 9px) !important;
+    box-shadow: 0 0 10px #00cfff !important;
+}
+
+.bandwidthBar {
+    background: repeating-linear-gradient(90deg, #c084fc 0px, #c084fc 6px, transparent 6px, transparent 9px) !important;
+    box-shadow: 0 0 10px #c084fc !important;
+}
+
+.percentageText {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.65rem;
+    min-width: 2.2rem;
+    text-align: right;
+    overflow: visible !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.tacticalOverlay {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    z-index: 15;
+    width: min(26rem, calc(100% - var(--space-xl) * 2));
+}
+
+.engageControlsButton {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--space-2xl) + 6rem);
+    transform: translateX(-50%);
+    z-index: 16;
+    border: 1px solid var(--border-bright);
+    background: rgba(0, 240, 255, 0.14);
+    color: var(--neon-cyan);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    padding: var(--space-sm) var(--space-xl);
+    border-radius: var(--ui-badge-radius);
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.engageControlsButton:hover {
+    background: rgba(0, 240, 255, 0.24);
+    transform: translateX(-50%) translateY(-1px);
+}
+
+/* Controls UI Box */
+.controlsOverlay {
+    position: absolute;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    background: rgba(0, 5, 4, 0.82);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.8;
+    pointer-events: none;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    max-width: 22rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6), 0 0 1px rgba(0, 229, 255, 0.2) inset;
+}
+
+.osHeader {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(0, 229, 255, 0.8);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.keyBind {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-radius: 3px;
+    background: rgba(0, 229, 255, 0.08);
+    color: #00e5ff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.6);
+    margin-right: 0.4rem;
+}
+
+@media (max-width: 1100px) {
+    .tacticalOverlay {
+        top: auto;
+        right: var(--space-lg);
+        bottom: calc(var(--space-xl) + 9.5rem);
+    }
+
+    .engageControlsButton {
+        bottom: calc(var(--space-2xl) + 4rem);
+    }
+}
+
+@media (max-width: 820px) {
+    .worldOpsOverlay {
+        top: var(--space-md);
+        left: var(--space-md);
+        right: var(--space-md);
+        width: auto;
+    }
+
+    .tacticalOverlay {
+        left: var(--space-md);
+        right: var(--space-md);
+        width: auto;
+        bottom: calc(var(--space-xl) + 8rem);
+    }
+
+    .controlsOverlay {
+        left: var(--space-md);
+        right: var(--space-md);
+        bottom: var(--space-md);
+        max-width: none;
+    }
+
+    .engageControlsButton {
+        bottom: calc(var(--space-xl) + 3rem);
+    }
+}
+
+/* Critical health warning effects */
+.worldOpsOverlay.criticalHealth {
+    animation: pulse-red 0.6s ease-in-out infinite;
+    border-color: var(--neon-red, #ff0040);
+    background: rgba(255, 0, 64, 0.15);
+}
+
+.worldOpsOverlay.criticalHealth .overlayHeader {
+    color: var(--neon-red, #ff0040);
+    text-shadow: 0 0 10px rgba(255, 0, 64, 0.6);
+}
+
+.healthBarFill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff66 0%, #ffff00 50%, #ff8800 85%, #ff0040 100%);
+    transition: width 0.2s linear;
+}
+
+@keyframes pulse-red {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(255, 0, 64, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(255, 0, 64, 0.7);
+    }
+}
+
+.statusTitleCritical {
+    color: var(--neon-red);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    text-shadow: 0 0 20px var(--neon-red-glow);
+}
+
+.statusTitleSuccess {
+    color: var(--neon-cyan);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    text-shadow: 0 0 20px var(--neon-cyan-glow);
+}
+
+.statusBody {
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    margin-top: var(--space-lg);
+    text-align: center;
+    max-width: 40rem;
+}
+
+.statusStat {
+    color: var(--neon-yellow);
+    font-size: var(--text-xs);
+    margin-top: var(--space-md);
+}
+
+.statusStatCompact {
+    color: var(--neon-yellow);
+    font-size: var(--text-xs);
+    margin-top: var(--space-sm);
+}
+
+.statusButton {
+    margin-top: var(--space-xl);
+    padding: var(--space-sm) var(--space-xl);
+    border: none;
+    border-radius: var(--ui-control-radius);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    pointer-events: auto;
+}
+
+.statusButton:hover {
+    transform: translateY(-1px);
+    opacity: 0.94;
+}
+
+.statusButtonCritical {
+    background: var(--neon-red);
+    color: #fff;
+}
+
+.statusButtonSuccess {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+}
+
+.chaseBanner {
+    position: absolute;
+    top: clamp(2.5rem, 8vh, 4rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 22;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--neon-red);
+    border: 1px solid rgba(255, 0, 64, 0.4);
+    border-radius: var(--ui-badge-radius);
+    background: rgba(28, 6, 12, 0.84);
+    padding: var(--space-xs) var(--space-md);
+    text-shadow: 0 0 10px rgba(255, 0, 64, 0.42);
+}

@@ -1,0 +1,280 @@
+/* District label fixes */
+.districtLabel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+    text-align: center;
+    font-size: 0.6rem;
+}
+/* Pulsing glow for available/progress nodes */
+.pulseGlow {
+    fill: var(--neon-cyan-glow);
+    opacity: 0.18;
+    animation: pulseGlowAnim 1.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    pointer-events: none;
+}
+
+@keyframes pulseGlowAnim {
+    0% { opacity: 0.18; r: 28; }
+    50% { opacity: 0.32; r: 36; }
+    100% { opacity: 0.18; r: 28; }
+}
+/* MissionMap — Cyberpunk SVG Node-Graph City Map */
+
+.mapContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    min-height: 280px;
+    max-height: 420px;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 52%, var(--bg-tertiary) 100%);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: inset 0 0 0 1px var(--border-dim), 0 0 24px var(--neon-cyan-glow);
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+}
+
+.mapContainer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 58% 42%, transparent 0%, transparent 40%, var(--bg-overlay) 100%);
+}
+
+/* Animated grid background */
+.gridOverlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--scanline-colour) 1px, transparent 1px),
+        linear-gradient(90deg, var(--scanline-colour) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    animation: gridPulse 8s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* SVG fills the container */
+.mapSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Edge lines between nodes */
+.edgeLine {
+    stroke: var(--border-dim);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    fill: none;
+}
+
+.edgeLineActive {
+    stroke: var(--border-bright);
+    stroke-width: 2;
+    stroke-dasharray: 8 4;
+    animation: dashFlow 1.2s linear infinite;
+}
+
+@keyframes dashFlow {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+
+/* Node groups */
+.nodeGroup {
+    cursor: pointer;
+    transition: filter 0.3s ease;
+}
+
+.nodeGroup:hover {
+    filter: brightness(1.25) drop-shadow(0 0 8px var(--neon-cyan-glow));
+}
+
+.nodeGroup:focus {
+    outline: none;
+}
+
+/* Node circles */
+.nodeCircle {
+    fill: var(--bg-tertiary);
+    stroke: var(--border-bright);
+    stroke-width: 2;
+    transition: all 0.25s ease;
+}
+
+.nodeCircle.available {
+    fill: var(--bg-secondary);
+    stroke: var(--neon-cyan, #00f0ff);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 6px var(--neon-cyan-glow));
+}
+
+.nodeCircle.completed {
+    fill: var(--bg-secondary);
+    stroke: var(--neon-green, #00ff88);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px var(--neon-green-glow));
+}
+
+.nodeCircle.progress {
+    fill: var(--bg-secondary);
+    stroke: var(--neon-yellow, #ffcc00);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 5px var(--neon-yellow-glow));
+}
+
+.nodeCircle.locked {
+    fill: var(--bg-primary);
+    stroke: var(--neon-red-glow);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    opacity: 0.6;
+}
+
+/* Selected ring */
+.selectedRing {
+    fill: none;
+    stroke: var(--neon-cyan, #00f0ff);
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: selectPulse 1.5s ease-in-out infinite;
+}
+
+.selectedRing.active {
+    opacity: 1;
+}
+
+@keyframes selectPulse {
+
+    0%,
+    100% {
+        stroke-width: 3;
+        opacity: 0.8;
+    }
+
+    50% {
+        stroke-width: 5;
+        opacity: 1;
+    }
+}
+
+/* Node icon */
+.nodeIcon {
+    font-size: 16px;
+    fill: currentColor;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+/* Node labels */
+.nodeLabel {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 9px;
+    fill: var(--text-primary);
+    text-anchor: middle;
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nodeLabelLocked {
+    fill: var(--neon-red-glow);
+    font-size: 9px;
+}
+
+/* Status badge below label */
+.nodeStatus {
+    font-family: var(--font-mono, monospace);
+    font-size: 7px;
+    fill: var(--text-secondary);
+    text-anchor: middle;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+/* HUD title overlay */
+.mapTitle {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan-glow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* Keyboard shortcut hint */
+.navHint {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: var(--font-mono, monospace);
+    font-size: 9px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.navHint kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid var(--border-medium);
+    border-radius: 3px;
+    margin: 0 2px;
+    color: var(--text-primary);
+    font-size: 9px;
+}
+
+/* Scanlines */
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            var(--scanline-colour) 2px,
+            var(--scanline-colour) 4px);
+    pointer-events: none;
+}
+
+/* District label */
+.districtLabel {
+    font-family: var(--font-mono, monospace);
+    font-size: 8px;
+    fill: var(--border-dim);
+    text-anchor: middle;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+.mapPassive .nodeGroup {
+    cursor: default;
+}
+
+.mapPassive .nodeGroup:hover {
+    filter: none;
+}

@@ -1,0 +1,44 @@
+.avatar-customization {
+  background: linear-gradient(135deg, var(--bg-secondary) 60%, var(--bg-tertiary) 100%);
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border: var(--ui-card-border);
+  padding: var(--ui-card-padding);
+  margin: var(--space-xl) 0;
+}
+.avatar-preview {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+.avatar-image img {
+  width: 64px;
+  height: 64px;
+  margin-right: var(--space-sm);
+  border-radius: var(--ui-control-radius);
+  border: 1px solid var(--neon-cyan);
+  background: var(--bg-secondary);
+}
+.item-list {
+  margin-top: var(--space-lg);
+}
+.item-btn {
+  min-height: var(--ui-control-height);
+  padding: 0 var(--space-lg);
+  border-radius: var(--ui-control-radius);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--bg-primary);
+  background: var(--neon-cyan);
+  margin-right: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.item-btn:hover {
+  background: var(--neon-magenta);
+  transform: scale(1.08);
+}

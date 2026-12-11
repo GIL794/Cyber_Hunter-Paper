@@ -1,0 +1,83 @@
+@keyframes dashboard-hexPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); }
+}
+
+@keyframes dashboard-recPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes dashboard-statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;   /* Natural page scroll */
+  background-color: #000;
+}
+
+#root {
+  min-height: 100vh;
+  height: auto;           /* Let #root grow with content */
+  display: flex;
+  flex-direction: column;
+  overflow: visible;      /* No clipping at root level */
+}
+
+body {
+  color: #e0e0e0;
+  font-family: var(--font-primary), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Typography Modernization */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+code, .mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Modern Neon Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.2) rgba(0, 0, 0, 0.1);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(0, 229, 255, 0.3);
+  color: #fff;
+}
